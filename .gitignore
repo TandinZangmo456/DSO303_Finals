@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+# Prisma clients are generated per app (npm run db:generate)
+apps/*/generated/
+# Local-disk photo storage used in development only
+apps/api/uploads/
+*.log
+.DS_Store

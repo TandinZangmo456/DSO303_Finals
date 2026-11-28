@@ -1,0 +1,32 @@
+{
+  "name": "borrowbox",
+  "private": true,
+  "description": "Peer-to-peer item lending for college students",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate -w @borrowbox/api && npm run db:migrate -w @borrowbox/notifier",
+    "db:deploy": "npm run db:deploy -w @borrowbox/api && npm run db:deploy -w @borrowbox/notifier",
+    "db:generate": "npm run db:generate -w @borrowbox/api && npm run db:generate -w @borrowbox/notifier",
+    "db:seed": "npm run db:seed -w @borrowbox/api",
+    "dev:api": "npm run dev -w @borrowbox/api",
+    "dev:notifier": "npm run dev -w @borrowbox/notifier",
+    "dev:web": "npm run dev -w @borrowbox/web",
+    "scheduler": "npm run scheduler -w @borrowbox/api",
+    "test": "npm test -w @borrowbox/api && npm test -w @borrowbox/notifier",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}
