@@ -1,0 +1,107 @@
+module.compute.ephemeral.random_password.jwt: Opening...
+module.database.ephemeral.random_password.master: Opening...
+module.database.ephemeral.random_password.master: Opening complete after 0s
+module.compute.ephemeral.random_password.jwt: Opening complete after 0s
+module.compute.ephemeral.random_password.jwt: Closing...
+module.compute.ephemeral.random_password.jwt: Closing complete after 0s
+module.compute.aws_elastic_beanstalk_environment.this: Creating...
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m10s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m20s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m30s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m41s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m51s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m01s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m11s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m21s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m31s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m41s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m51s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m01s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m11s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m23s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m34s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m44s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m54s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m04s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m14s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m24s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m34s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m44s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m54s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Creation complete after 3m54s [id=e-m3g9pnvpxj]
+module.monitoring.data.aws_lb.eb: Reading...
+module.cicd.aws_iam_role_policy.deploy: Creating...
+module.monitoring.data.aws_lb.eb: Read complete after 5s [id=arn:aws:elasticloadbalancing:eu-north-1:589045388436:loadbalancer/app/awseb--AWSEB-SdRWpAfglRTw/8aed927248ed54a7]
+module.cicd.aws_iam_role_policy.deploy: Creation complete after 7s [id=borrowbox-dev-github-deploy:deploy-elastic-beanstalk]
+module.monitoring.aws_cloudwatch_metric_alarm.this["events-dlq-not-empty"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["jobs-dlq-not-empty"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-connections-high"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["app-5xx"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-memory-low"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["app-latency"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["alb-5xx"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["events-backlog-old"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-errors"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-errors"]: Creation complete after 9s [id=borrowbox-dev-lambda-errors]
+module.monitoring.aws_cloudwatch_metric_alarm.this["jobs-dlq-not-empty"]: Creation complete after 9s [id=borrowbox-dev-jobs-dlq-not-empty]
+module.monitoring.aws_cloudwatch_metric_alarm.this["app-5xx"]: Creation complete after 9s [id=borrowbox-dev-app-5xx]
+module.monitoring.aws_cloudwatch_metric_alarm.this["events-dlq-not-empty"]: Creation complete after 9s [id=borrowbox-dev-events-dlq-not-empty]
+module.monitoring.aws_cloudwatch_metric_alarm.this["events-backlog-old"]: Creation complete after 9s [id=borrowbox-dev-events-backlog-old]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-connections-high"]: Creation complete after 9s [id=borrowbox-dev-rds-connections-high]
+module.monitoring.aws_cloudwatch_metric_alarm.this["alb-5xx"]: Creation complete after 9s [id=borrowbox-dev-alb-5xx]
+module.monitoring.aws_cloudwatch_metric_alarm.this["app-latency"]: Creation complete after 9s [id=borrowbox-dev-app-latency]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-memory-low"]: Creation complete after 9s [id=borrowbox-dev-rds-memory-low]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Still creating... [00m10s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Still creating... [00m22s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Still creating... [00m32s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["eb-environment-degraded"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-throttles"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-cpu-high"]: Creating...
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Still creating... [00m42s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-throttles"]: Still creating... [00m10s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["eb-environment-degraded"]: Still creating... [00m10s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-cpu-high"]: Still creating... [00m10s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Still creating... [00m52s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-throttles"]: Still creating... [00m20s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["eb-environment-degraded"]: Still creating... [00m20s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-cpu-high"]: Still creating... [00m20s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Still creating... [01m02s elapsed]
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-throttles"]: Creation complete after 28s [id=borrowbox-dev-lambda-throttles]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-cpu-high"]: Creation complete after 28s [id=borrowbox-dev-rds-cpu-high]
+module.monitoring.aws_cloudwatch_metric_alarm.this["eb-environment-degraded"]: Creation complete after 28s [id=borrowbox-dev-eb-environment-degraded]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Creation complete after 1m10s [id=borrowbox-dev-rds-storage-low]
+module.monitoring.aws_cloudwatch_dashboard.this: Creating...
+module.monitoring.aws_cloudwatch_dashboard.this: Still creating... [00m11s elapsed]
+module.monitoring.aws_cloudwatch_dashboard.this: Creation complete after 13s [id=borrowbox-dev-overview]
+module.database.ephemeral.random_password.master: Closing...
+module.database.ephemeral.random_password.master: Closing complete after 0s
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 16 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_secret_arn = "arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4"
+app_url = "https://dtdpuf3qy8asm.cloudfront.net"
+artifacts_bucket = "borrowbox-dev-artifacts-589045388436-eu-north-1"
+cloudfront_distribution_id = "E1ZNYS4BC9V1JC"
+dashboard_name = "borrowbox-dev-overview"
+db_secret_arn = "arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1"
+eb_application_name = "borrowbox-dev"
+eb_cname = "borrowbox-dev-589045.eu-north-1.elasticbeanstalk.com"
+eb_environment_name = "borrowbox-dev"
+events_queue_url = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo"
+github_deploy_role_arn = "arn:aws:iam::589045388436:role/borrowbox-dev-github-deploy"
+jobs_queue_url = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs"
+lambda_function_name = "borrowbox-dev-notify"
+nat_public_ip = "13.49.15.96"
+photos_bucket = "borrowbox-dev-photos-589045388436-eu-north-1"
+rds_endpoint = "borrowbox-dev-postgres.cr8komoiwozs.eu-north-1.rds.amazonaws.com"
+schedule_name = "borrowbox-dev-loan-jobs"
+ses_identities_to_verify = tolist([
+  "02230289.cst@rub.edu.bt",
+  "02230310.cst@rub.edu.bt",
+])
+sns_topic_arn = "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts"
+vpc_id = "vpc-0445c76e6f554afd1"

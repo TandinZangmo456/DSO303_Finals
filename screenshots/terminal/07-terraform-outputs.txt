@@ -1,0 +1,20 @@
+app_url = "https://dtdpuf3qy8asm.cloudfront.net"
+artifacts_bucket = "borrowbox-dev-artifacts-589045388436-eu-north-1"
+cloudfront_distribution_id = "E1ZNYS4BC9V1JC"
+dashboard_name = "borrowbox-dev-overview"
+eb_application_name = "borrowbox-dev"
+eb_environment_name = "borrowbox-dev"
+events_queue_url = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo"
+github_deploy_role_arn = "arn:aws:iam::589045388436:role/borrowbox-dev-github-deploy"
+jobs_queue_url = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs"
+lambda_function_name = "borrowbox-dev-notify"
+nat_public_ip = "13.49.15.96"
+photos_bucket = "borrowbox-dev-photos-589045388436-eu-north-1"
+rds_endpoint = "borrowbox-dev-postgres.cr8komoiwozs.eu-north-1.rds.amazonaws.com"
+schedule_name = "borrowbox-dev-loan-jobs"
+ses_identities_to_verify = tolist([
+  "02230289.cst@rub.edu.bt",
+  "02230310.cst@rub.edu.bt",
+])
+sns_topic_arn = "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts"
+vpc_id = "vpc-0445c76e6f554afd1"

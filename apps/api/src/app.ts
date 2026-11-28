@@ -9,7 +9,10 @@ import { healthRoutes } from "./core/http/health.routes.js";
 import { createRateLimiter } from "./core/http/rate-limit.js";
 import { requestContext } from "./core/http/request-context.middleware.js";
 import { getCorrelationId } from "./core/request-context.js";
-import { LocalDiskStorage } from "./core/storage/index.js";
+import { LocalDiskStorage, S3Storage } from "./core/storage/index.js";
+import { originVerify } from "./core/http/origin-verify.js";
+import { photosRoute } from "./core/http/photos.routes.js";
+import { serveWebApp } from "./core/http/web-app.js";
 import { adminRoutes } from "./modules/admin/admin.routes.js";
 import { authRoutes } from "./modules/auth/auth.routes.js";
 import { catalogRoutes, itemsRoutes } from "./modules/items/items.routes.js";
@@ -47,12 +50,30 @@ export function createApp(deps: InfraDeps | Container): Express {
   );
   // same-site: lets the web app (e.g. localhost:5173 vs :4000, or app.x vs api.x)
   // load images served by the API, while still blocking other sites.
-  app.use(helmet({ crossOriginResourcePolicy: { policy: "same-site" } }));
+  // Private S3 photos are loaded from the bucket's own host via presigned URLs.
+  const photoOrigin = c.storage instanceof S3Storage && c.storage.isPrivate ? [c.storage.objectOrigin] : [];
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: "same-site" },
+      contentSecurityPolicy: {
+        directives: { "img-src": ["'self'", "data:", "blob:", ...photoOrigin] },
+      },
+    }),
+  );
   app.use(cors({ origin: env.CORS_ORIGINS, credentials: true, exposedHeaders: ["x-request-id"] }));
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
 
+  // Load balancer health checks reach instances directly (no CloudFront header).
   app.use("/health", healthRoutes(prisma));
+
+  // On AWS: reject anything that didn't come through our CloudFront distribution.
+  if (env.ORIGIN_VERIFY_SECRET) app.use(originVerify(env.ORIGIN_VERIFY_SECRET));
+
+  // Private bucket: signed /api/photos/<key> links -> 302 to a presigned S3 URL.
+  if (c.storage instanceof S3Storage && c.storage.isPrivate) {
+    app.use("/api/photos", photosRoute(c.storage));
+  }
 
   // Development only: serve locally stored photos. In production photos are
   // served by object storage / CDN and this route does not exist.
@@ -100,6 +121,9 @@ export function createApp(deps: InfraDeps | Container): Express {
   app.use("/api", bookedDatesRoute(c.loans, c.authenticate));
   app.use("/api/loans", loansRoutes(c.loans, c.authenticate));
   app.use("/api/admin", adminRoutes(c.admin, c.authenticate));
+
+  // Production on AWS: the built React app is served from the same origin.
+  if (env.WEB_DIST_DIR) serveWebApp(app, env.WEB_DIST_DIR);
 
   app.use(notFoundHandler);
   app.use(errorHandler(logger));

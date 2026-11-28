@@ -11,6 +11,8 @@ generator client {
   provider        = "prisma-client-js"
   output          = "../generated/prisma"
   previewFeatures = ["postgresqlExtensions"]
+  // native = dev machine; rhel-openssl-3.0.x = Amazon Linux 2023 (Elastic Beanstalk)
+  binaryTargets   = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {

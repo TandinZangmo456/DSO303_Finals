@@ -1,0 +1,1276 @@
+module.database.ephemeral.random_password.master: Opening...
+module.compute.ephemeral.random_password.jwt: Opening...
+module.compute.random_password.origin_verify: Refreshing state... [id=none]
+module.messaging.data.archive_file.notify: Reading...
+module.messaging.data.archive_file.notify: Read complete after 0s [id=f424a39195344dfd3b43d70f1810646101d986dc]
+module.compute.ephemeral.random_password.jwt: Opening complete after 0s
+module.database.ephemeral.random_password.master: Opening complete after 0s
+module.network.data.aws_region.current: Reading...
+module.cicd.data.aws_region.current: Reading...
+module.messaging.data.aws_region.current: Reading...
+module.compute.data.aws_caller_identity.current: Reading...
+module.network.data.aws_iam_policy_document.flow_assume: Reading...
+module.compute.data.aws_region.current: Reading...
+module.storage.data.aws_region.current: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0445c76e6f554afd1]
+module.messaging.aws_cloudwatch_log_group.notify: Refreshing state... [id=/aws/lambda/borrowbox-dev-notify]
+module.monitoring.aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts]
+module.cicd.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.messaging.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.storage.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.compute.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.network.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.network.data.aws_iam_policy_document.flow_assume: Read complete after 0s [id=2717921857]
+module.network.data.aws_ec2_managed_prefix_list.cloudfront: Reading...
+module.compute.data.aws_cloudfront_cache_policy.disabled: Reading...
+module.database.aws_secretsmanager_secret.db: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1]
+module.messaging.data.aws_caller_identity.current: Reading...
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-0b4945cf787939ff0]
+module.monitoring.aws_budgets_budget.monthly: Refreshing state... [id=589045388436:borrowbox-dev-monthly]
+module.compute.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.messaging.aws_sqs_queue.jobs_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs-dlq]
+module.messaging.data.aws_caller_identity.current: Read complete after 1s [id=589045388436]
+module.compute.data.aws_iam_policy_document.ec2_assume: Reading...
+module.compute.data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+module.cicd.data.aws_caller_identity.current: Reading...
+module.cicd.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.compute.data.aws_iam_policy_document.eb_assume: Reading...
+module.compute.data.aws_iam_policy_document.eb_assume: Read complete after 0s [id=2186544254]
+module.storage.data.aws_caller_identity.current: Reading...
+module.compute.data.aws_cloudfront_origin_request_policy.all_viewer_except_host: Reading...
+module.compute.data.aws_cloudfront_cache_policy.optimized: Reading...
+module.messaging.data.aws_iam_policy_document.lambda_assume: Reading...
+module.messaging.data.aws_iam_policy_document.lambda_assume: Read complete after 0s [id=2690255455]
+module.messaging.aws_sqs_queue.events_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events-dlq.fifo]
+module.monitoring.data.aws_region.current: Reading...
+module.network.data.aws_ec2_managed_prefix_list.cloudfront: Read complete after 1s [id=pl-fab65393]
+module.monitoring.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.compute.data.aws_elastic_beanstalk_solution_stack.node: Reading...
+module.database.aws_db_parameter_group.this: Refreshing state... [id=borrowbox-dev-pg17]
+module.storage.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.compute.aws_secretsmanager_secret.app: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4]
+module.messaging.aws_sesv2_email_identity.this["02230310.cst@rub.edu.bt"]: Refreshing state... [id=02230310.cst@rub.edu.bt]
+module.messaging.aws_sesv2_email_identity.this["02230289.cst@rub.edu.bt"]: Refreshing state... [id=02230289.cst@rub.edu.bt]
+module.cicd.aws_iam_openid_connect_provider.github[0]: Refreshing state... [id=arn:aws:iam::589045388436:oidc-provider/token.actions.githubusercontent.com]
+module.compute.data.aws_elastic_beanstalk_solution_stack.node: Read complete after 1s [id=64bit Amazon Linux 2023 v6.12.4 running Node.js 22]
+module.network.aws_cloudwatch_log_group.flow[0]: Refreshing state... [id=/vpc/borrowbox-dev/flow-logs]
+module.compute.data.aws_cloudfront_cache_policy.optimized: Read complete after 2s [id=658327ea-f89d-4fab-a63d-7e88639e58f6]
+module.compute.data.aws_cloudfront_cache_policy.disabled: Read complete after 3s [id=4135ea2d-6df8-44a3-9df3-4b5a84be39ad]
+module.compute.data.aws_cloudfront_origin_request_policy.all_viewer_except_host: Read complete after 2s [id=b689b0a8-53d0-40ab-baf2-68738e2966ac]
+module.compute.aws_iam_role.instance: Refreshing state... [id=borrowbox-dev-eb-instance-role]
+module.network.aws_iam_role.flow[0]: Refreshing state... [id=borrowbox-dev-vpc-flow-logs]
+module.compute.aws_iam_role.service: Refreshing state... [id=borrowbox-dev-eb-service-role]
+module.monitoring.aws_sns_topic_subscription.email: Refreshing state... [id=arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts:7f8d084c-6149-4069-9fa8-7a7c3681fe6d]
+module.messaging.aws_iam_role.notify: Refreshing state... [id=borrowbox-dev-notify-role]
+module.database.aws_secretsmanager_secret_version.db: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1|terraform-E4khjFL02MIMla5mLgamwyrHGG]
+module.messaging.aws_sqs_queue.jobs: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs]
+module.storage.aws_s3_bucket.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.compute.aws_secretsmanager_secret_version.app: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4|terraform-kCawvw4RYYHQROUMy4g8ix6e0u]
+module.messaging.aws_sqs_queue.events: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo]
+module.messaging.data.aws_iam_policy_document.scheduler_assume: Reading...
+module.messaging.data.aws_iam_policy_document.scheduler_assume: Read complete after 0s [id=1024141458]
+module.cicd.aws_s3_bucket.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0d72509e00c5c86c6]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-022e10dfe2e333a06]
+module.network.aws_security_group.app: Refreshing state... [id=sg-0ccddae8174c840da]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-05607b530ac3b37de]
+module.network.aws_route_table.db: Refreshing state... [id=rtb-01260aaf66b37f6a6]
+module.network.aws_security_group.db: Refreshing state... [id=sg-0e92121d3442235a9]
+module.network.aws_subnet.db[0]: Refreshing state... [id=subnet-0e6fee3b0fab59e4c]
+module.network.aws_subnet.db[1]: Refreshing state... [id=subnet-09d53a5389f6e06fd]
+module.network.aws_subnet.app[1]: Refreshing state... [id=subnet-046e0030a9ec4390c]
+module.network.aws_subnet.app[0]: Refreshing state... [id=subnet-04b8a0bc66e1b56ee]
+module.network.aws_subnet.public[0]: Refreshing state... [id=subnet-02664bdeacb63977a]
+module.network.aws_subnet.public[1]: Refreshing state... [id=subnet-0b81dc870a83f4621]
+module.network.data.aws_iam_policy_document.flow_write[0]: Reading...
+module.network.data.aws_iam_policy_document.flow_write[0]: Read complete after 0s [id=3755829165]
+module.messaging.aws_iam_role.scheduler: Refreshing state... [id=borrowbox-dev-scheduler-role]
+module.compute.aws_cloudfront_distribution.this: Refreshing state... [id=E1ZNYS4BC9V1JC]
+module.compute.ephemeral.random_password.jwt: Closing...
+module.messaging.aws_sqs_queue_redrive_allow_policy.jobs_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs-dlq]
+module.messaging.data.aws_iam_policy_document.scheduler: Reading...
+module.messaging.data.aws_iam_policy_document.notify: Reading...
+module.messaging.data.aws_iam_policy_document.scheduler: Read complete after 0s [id=2652296415]
+module.messaging.data.aws_iam_policy_document.notify: Read complete after 0s [id=2284589026]
+module.messaging.aws_sqs_queue_redrive_allow_policy.events_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events-dlq.fifo]
+module.network.aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Refreshing state... [id=sgr-02fc23db24a5419b5]
+module.network.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-0000650440575fa2f]
+module.compute.ephemeral.random_password.jwt: Closing complete after 0s
+module.network.aws_route_table.public: Refreshing state... [id=rtb-057c230b01ad2915d]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-07c0a88dfaf4b2b82]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-073226226e16dbf3b]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0d017d70fdf5873fa]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-087b4b0b2cf7ba39d]
+module.network.aws_route_table_association.db[1]: Refreshing state... [id=rtbassoc-0488f4439d411bfe5]
+module.compute.aws_iam_role_policy_attachment.service_updates: Refreshing state... [id=borrowbox-dev-eb-service-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkManagedUpdatesCustomerRolePolicy]
+module.compute.aws_iam_role_policy_attachment.service_health: Refreshing state... [id=borrowbox-dev-eb-service-role/arn:aws:iam::aws:policy/service-role/AWSElasticBeanstalkEnhancedHealth]
+module.network.aws_route_table_association.db[0]: Refreshing state... [id=rtbassoc-0e76962c9fa9e3276]
+module.compute.aws_elastic_beanstalk_application.this: Refreshing state... [id=borrowbox-dev]
+module.cicd.data.aws_iam_policy_document.trust: Reading...
+module.cicd.data.aws_iam_policy_document.trust: Read complete after 0s [id=2862150348]
+module.network.aws_flow_log.this[0]: Refreshing state... [id=fl-01386126ac44cdc93]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-029eacd2073c0012e]
+module.network.aws_iam_role_policy.flow[0]: Refreshing state... [id=borrowbox-dev-vpc-flow-logs:write-flow-logs]
+module.network.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0b426e4b5a454e7d2]
+module.network.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-094a47db51ade4547]
+module.messaging.aws_iam_role_policy.notify: Refreshing state... [id=borrowbox-dev-notify-role:notify-least-privilege]
+module.compute.aws_iam_role_policy_attachment.instance_ssm: Refreshing state... [id=borrowbox-dev-eb-instance-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.compute.aws_iam_role_policy_attachment.instance_webtier: Refreshing state... [id=borrowbox-dev-eb-instance-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkWebTier]
+module.compute.aws_iam_instance_profile.instance: Refreshing state... [id=borrowbox-dev-eb-instance-profile]
+module.cicd.aws_iam_role.deploy: Refreshing state... [id=borrowbox-dev-github-deploy]
+module.messaging.aws_iam_role_policy.scheduler: Refreshing state... [id=borrowbox-dev-scheduler-role:send-job-ticks]
+module.messaging.aws_scheduler_schedule.jobs: Refreshing state... [id=default/borrowbox-dev-loan-jobs]
+module.database.aws_db_subnet_group.this: Refreshing state... [id=borrowbox-dev-db]
+module.network.aws_route_table.app: Refreshing state... [id=rtb-0cf9dd7315e4d7b37]
+module.messaging.aws_lambda_function.notify: Refreshing state... [id=borrowbox-dev-notify]
+module.network.aws_route_table_association.app[1]: Refreshing state... [id=rtbassoc-0dfbf9c6d07457cd7]
+module.network.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-062837866d253745c]
+module.network.aws_route_table_association.app[0]: Refreshing state... [id=rtbassoc-04a15689827e440d3]
+module.database.aws_db_instance.this: Refreshing state... [id=db-NO7MPDFXHJE3P7VMDM5YFNN5TM]
+module.storage.aws_s3_bucket_ownership_controls.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.storage.aws_s3_bucket_public_access_block.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_ownership_controls.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.data.aws_iam_policy_document.artifacts_tls: Reading...
+module.cicd.aws_s3_bucket_server_side_encryption_configuration.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.data.aws_iam_policy_document.artifacts_tls: Read complete after 0s [id=3183711378]
+module.storage.data.aws_iam_policy_document.photos: Reading...
+module.storage.data.aws_iam_policy_document.photos: Read complete after 0s [id=1844568274]
+module.compute.data.aws_iam_policy_document.app: Reading...
+module.compute.data.aws_iam_policy_document.app: Read complete after 0s [id=986432751]
+module.compute.aws_iam_role_policy.app: Refreshing state... [id=borrowbox-dev-eb-instance-role:borrowbox-app]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.storage.aws_s3_bucket_policy.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_policy.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.data.aws_iam_policy_document.deploy: Reading...
+module.cicd.data.aws_iam_policy_document.deploy: Read complete after 0s [id=2250517491]
+module.messaging.aws_lambda_event_source_mapping.notify: Refreshing state... [id=fea4abf3-7ff4-4bc8-8fb1-b1e894a1a1c2]
+module.database.ephemeral.random_password.master: Closing...
+module.database.ephemeral.random_password.master: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # module.cicd.aws_iam_role_policy.deploy will be created
+  + resource "aws_iam_role_policy" "deploy" {
+      + id          = (known after apply)
+      + name        = "deploy-elastic-beanstalk"
+      + name_prefix = (known after apply)
+      + policy      = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "s3:PutObject",
+                          + "s3:GetObject",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::borrowbox-dev-artifacts-589045388436-eu-north-1/*"
+                      + Sid      = "UploadBundles"
+                    },
+                  + {
+                      + Action   = [
+                          + "s3:ListBucket",
+                          + "s3:GetBucketLocation",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:s3:::borrowbox-dev-artifacts-589045388436-eu-north-1"
+                      + Sid      = "ListArtifacts"
+                    },
+                  + {
+                      + Action   = [
+                          + "elasticbeanstalk:UpdateEnvironment",
+                          + "elasticbeanstalk:CreateApplicationVersion",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:elasticbeanstalk:eu-north-1::solutionstack/*",
+                          + "arn:aws:elasticbeanstalk:eu-north-1::platform/*",
+                          + "arn:aws:elasticbeanstalk:eu-north-1:589045388436:environment/borrowbox-dev/borrowbox-dev",
+                          + "arn:aws:elasticbeanstalk:eu-north-1:589045388436:applicationversion/borrowbox-dev/*",
+                          + "arn:aws:elasticbeanstalk:eu-north-1:589045388436:application/borrowbox-dev",
+                        ]
+                      + Sid      = "DeployToOurEnvironment"
+                    },
+                  + {
+                      + Action   = [
+                          + "elasticbeanstalk:DescribeInstancesHealth",
+                          + "elasticbeanstalk:DescribeEvents",
+                          + "elasticbeanstalk:DescribeEnvironments",
+                          + "elasticbeanstalk:DescribeEnvironmentResources",
+                          + "elasticbeanstalk:DescribeEnvironmentHealth",
+                          + "elasticbeanstalk:DescribeApplicationVersions",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "*"
+                      + Sid      = "ReadDeploymentStatus"
+                    },
+                  + {
+                      + Action   = [
+                          + "s3:PutObjectAcl",
+                          + "s3:PutObject",
+                          + "s3:ListBucket",
+                          + "s3:GetObjectAcl",
+                          + "s3:GetObject",
+                          + "s3:GetBucketPolicy",
+                          + "s3:GetBucketLocation",
+                          + "s3:CreateBucket",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:s3:::elasticbeanstalk-eu-north-1-589045388436/*",
+                          + "arn:aws:s3:::elasticbeanstalk-eu-north-1-589045388436",
+                        ]
+                      + Sid      = "EbServiceBucket"
+                    },
+                  + {
+                      + Action   = [
+                          + "cloudformation:UpdateStack",
+                          + "cloudformation:ListStackResources",
+                          + "cloudformation:GetTemplate",
+                          + "cloudformation:DescribeStacks",
+                          + "cloudformation:DescribeStackResources",
+                          + "cloudformation:DescribeStackResource",
+                          + "cloudformation:DescribeStackEvents",
+                          + "cloudformation:CancelUpdateStack",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:cloudformation:eu-north-1:589045388436:stack/awseb-*"
+                      + Sid      = "EbManagedStack"
+                    },
+                  + {
+                      + Action   = [
+                          + "logs:DescribeLogGroups",
+                          + "elasticloadbalancing:RegisterTargets",
+                          + "elasticloadbalancing:Describe*",
+                          + "elasticloadbalancing:DeregisterTargets",
+                          + "ec2:RunInstances",
+                          + "ec2:Describe*",
+                          + "ec2:CreateTags",
+                          + "ec2:CreateLaunchTemplateVersion",
+                          + "cloudwatch:PutMetricAlarm",
+                          + "cloudwatch:DescribeAlarms",
+                          + "autoscaling:UpdateAutoScalingGroup",
+                          + "autoscaling:TerminateInstanceInAutoScalingGroup",
+                          + "autoscaling:SuspendProcesses",
+                          + "autoscaling:SetDesiredCapacity",
+                          + "autoscaling:ResumeProcesses",
+                          + "autoscaling:Describe*",
+                          + "autoscaling:CreateOrUpdateTags",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "*"
+                      + Sid      = "EbRollingDeployment"
+                    },
+                  + {
+                      + Action    = "iam:PassRole"
+                      + Condition = {
+                          + StringEquals = {
+                              + "iam:PassedToService" = [
+                                  + "ec2.amazonaws.com",
+                                  + "elasticbeanstalk.amazonaws.com",
+                                ]
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Resource  = "arn:aws:iam::589045388436:role/borrowbox-dev-eb-*"
+                      + Sid       = "PassOnlyTheInstanceRole"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + role        = "borrowbox-dev-github-deploy"
+    }
+
+  # module.compute.aws_elastic_beanstalk_environment.this will be created
+  + resource "aws_elastic_beanstalk_environment" "this" {
+      + all_settings           = (known after apply)
+      + application            = "borrowbox-dev"
+      + arn                    = (known after apply)
+      + autoscaling_groups     = (known after apply)
+      + cname                  = (known after apply)
+      + cname_prefix           = "borrowbox-dev-589045"
+      + endpoint_url           = (known after apply)
+      + id                     = (known after apply)
+      + instances              = (known after apply)
+      + launch_configurations  = (known after apply)
+      + load_balancers         = (known after apply)
+      + name                   = "borrowbox-dev"
+      + platform_arn           = (known after apply)
+      + queues                 = (known after apply)
+      + region                 = "eu-north-1"
+      + solution_stack_name    = "64bit Amazon Linux 2023 v6.12.4 running Node.js 22"
+      + tags_all               = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + tier                   = "WebServer"
+      + triggers               = (known after apply)
+      + version_label          = (known after apply)
+      + wait_for_ready_timeout = "20m"
+
+      + setting {
+          + name      = "ALLOWED_EMAIL_DOMAIN"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "rub.edu.bt"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "API_PUBLIC_URL"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "https://dtdpuf3qy8asm.cloudfront.net"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "APP_SECRET_ARN"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "APP_TIMEZONE"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "Asia/Thimphu"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "AWS_REGION"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "eu-north-1"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "AssociatePublicIpAddress"
+          + namespace = "aws:ec2:vpc"
+          + value     = "false"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "Availability Zones"
+          + namespace = "aws:autoscaling:asg"
+          + value     = "Any 2"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "BatchSize"
+          + namespace = "aws:elasticbeanstalk:command"
+          + value     = "1"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "BatchSizeType"
+          + namespace = "aws:elasticbeanstalk:command"
+          + value     = "Fixed"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "COOKIE_SAMESITE"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "strict"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "COOKIE_SECURE"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "ConfigDocument"
+          + namespace = "aws:elasticbeanstalk:healthreporting:system"
+          + value     = jsonencode(
+                {
+                  + CloudWatchMetrics = {
+                      + Environment = {
+                          + ApplicationRequests5xx   = 60
+                          + ApplicationRequestsTotal = 60
+                          + EnvironmentHealth        = 60
+                        }
+                      + Instance    = {}
+                    }
+                  + Rules             = {
+                      + Environment = {
+                          + Application = {
+                              + ApplicationRequests4xx = {
+                                  + Enabled = false
+                                }
+                            }
+                        }
+                    }
+                  + Version           = 1
+                }
+            )
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DB_HOST"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "borrowbox-dev-postgres.cr8komoiwozs.eu-north-1.rds.amazonaws.com"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DB_NAME"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "borrowbox"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DB_PORT"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "5432"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DB_SECRET_ARN"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DeleteOnTerminate"
+          + namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DeleteOnTerminate"
+          + namespace = "aws:elasticbeanstalk:cloudwatch:logs:health"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DeploymentPolicy"
+          + namespace = "aws:elasticbeanstalk:command"
+          + value     = "RollingWithAdditionalBatch"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DisableDefaultEC2SecurityGroup"
+          + namespace = "aws:autoscaling:launchconfiguration"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "DisableIMDSv1"
+          + namespace = "aws:autoscaling:launchconfiguration"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "ELBScheme"
+          + namespace = "aws:ec2:vpc"
+          + value     = "public"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "ELBSubnets"
+          + namespace = "aws:ec2:vpc"
+          + value     = "subnet-02664bdeacb63977a,subnet-0b81dc870a83f4621"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "EMAIL_DRIVER"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "ses"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "EMAIL_FROM"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "BorrowBox <02230289.cst@rub.edu.bt>"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "EVENTS_QUEUE_URL"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "EnvironmentType"
+          + namespace = "aws:elasticbeanstalk:environment"
+          + value     = "LoadBalanced"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "HealthCheckInterval"
+          + namespace = "aws:elasticbeanstalk:environment:process:default"
+          + value     = "15"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "HealthCheckPath"
+          + namespace = "aws:elasticbeanstalk:environment:process:default"
+          + value     = "/health/ready"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "HealthStreamingEnabled"
+          + namespace = "aws:elasticbeanstalk:cloudwatch:logs:health"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "HealthyThresholdCount"
+          + namespace = "aws:elasticbeanstalk:environment:process:default"
+          + value     = "2"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "IamInstanceProfile"
+          + namespace = "aws:autoscaling:launchconfiguration"
+          + value     = "borrowbox-dev-eb-instance-profile"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "InstanceTypes"
+          + namespace = "aws:ec2:instances"
+          + value     = "t3.micro"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "JOBS_QUEUE_URL"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "LOG_LEVEL"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "info"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "LOG_PRETTY"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "false"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "LoadBalancerType"
+          + namespace = "aws:elasticbeanstalk:environment"
+          + value     = "application"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "LowerThreshold"
+          + namespace = "aws:autoscaling:trigger"
+          + value     = "20"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "ManagedActionsEnabled"
+          + namespace = "aws:elasticbeanstalk:managedactions"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "ManagedSecurityGroup"
+          + namespace = "aws:elbv2:loadbalancer"
+          + value     = "sg-022e10dfe2e333a06"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "MatcherHTTPCode"
+          + namespace = "aws:elasticbeanstalk:environment:process:default"
+          + value     = "200"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "MaxSize"
+          + namespace = "aws:autoscaling:asg"
+          + value     = "4"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "MeasureName"
+          + namespace = "aws:autoscaling:trigger"
+          + value     = "CPUUtilization"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "MinSize"
+          + namespace = "aws:autoscaling:asg"
+          + value     = "2"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "NODE_ENV"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "production"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "PORT"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "8080"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "PreferredStartTime"
+          + namespace = "aws:elasticbeanstalk:managedactions"
+          + value     = "Sun:21:00"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "RetentionInDays"
+          + namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+          + value     = "7"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "RetentionInDays"
+          + namespace = "aws:elasticbeanstalk:cloudwatch:logs:health"
+          + value     = "7"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "RollingUpdateEnabled"
+          + namespace = "aws:autoscaling:updatepolicy:rollingupdate"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "RollingUpdateType"
+          + namespace = "aws:autoscaling:updatepolicy:rollingupdate"
+          + value     = "Health"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "RootVolumeType"
+          + namespace = "aws:autoscaling:launchconfiguration"
+          + value     = "gp3"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "S3_BUCKET"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "borrowbox-dev-photos-589045388436-eu-north-1"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "S3_REGION"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "eu-north-1"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "STORAGE_DRIVER"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "s3"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "SecurityGroups"
+          + namespace = "aws:autoscaling:launchconfiguration"
+          + value     = "sg-0ccddae8174c840da"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "SecurityGroups"
+          + namespace = "aws:elbv2:loadbalancer"
+          + value     = "sg-022e10dfe2e333a06"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "ServiceRole"
+          + namespace = "aws:elasticbeanstalk:environment"
+          + value     = "arn:aws:iam::589045388436:role/borrowbox-dev-eb-service-role"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "Statistic"
+          + namespace = "aws:autoscaling:trigger"
+          + value     = "Average"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "StreamLogs"
+          + namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+          + value     = "true"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "Subnets"
+          + namespace = "aws:ec2:vpc"
+          + value     = "subnet-04b8a0bc66e1b56ee,subnet-046e0030a9ec4390c"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "SystemType"
+          + namespace = "aws:elasticbeanstalk:healthreporting:system"
+          + value     = "enhanced"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "TRUST_PROXY"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "3"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "UnhealthyThresholdCount"
+          + namespace = "aws:elasticbeanstalk:environment:process:default"
+          + value     = "5"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "Unit"
+          + namespace = "aws:autoscaling:trigger"
+          + value     = "Percent"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "UpdateLevel"
+          + namespace = "aws:elasticbeanstalk:managedactions:platformupdate"
+          + value     = "minor"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "UpperThreshold"
+          + namespace = "aws:autoscaling:trigger"
+          + value     = "70"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "VPCId"
+          + namespace = "aws:ec2:vpc"
+          + value     = "vpc-0445c76e6f554afd1"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "WEB_APP_URL"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "https://dtdpuf3qy8asm.cloudfront.net"
+            # (1 unchanged attribute hidden)
+        }
+      + setting {
+          + name      = "WEB_DIST_DIR"
+          + namespace = "aws:elasticbeanstalk:application:environment"
+          + value     = "web"
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.monitoring.data.aws_lb.eb will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_lb" "eb" {
+      + access_logs                                                  = (known after apply)
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = (known after apply)
+      + connection_logs                                              = (known after apply)
+      + customer_owned_ipv4_pool                                     = (known after apply)
+      + desync_mitigation_mode                                       = (known after apply)
+      + dns_name                                                     = (known after apply)
+      + dns_record_client_routing_policy                             = (known after apply)
+      + drop_invalid_header_fields                                   = (known after apply)
+      + enable_cross_zone_load_balancing                             = (known after apply)
+      + enable_deletion_protection                                   = (known after apply)
+      + enable_http2                                                 = (known after apply)
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = (known after apply)
+      + enable_waf_fail_open                                         = (known after apply)
+      + enable_xff_client_port                                       = (known after apply)
+      + enable_zonal_shift                                           = (known after apply)
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + health_check_logs                                            = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = (known after apply)
+      + internal                                                     = (known after apply)
+      + ip_address_type                                              = (known after apply)
+      + ipam_pools                                                   = (known after apply)
+      + load_balancer_type                                           = (known after apply)
+      + name                                                         = (known after apply)
+      + preserve_host_header                                         = (known after apply)
+      + region                                                       = (known after apply)
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnet_mapping                                               = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = (known after apply)
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = (known after apply)
+      + zone_id                                                      = (known after apply)
+    }
+
+  # module.monitoring.aws_cloudwatch_dashboard.this will be created
+  + resource "aws_cloudwatch_dashboard" "this" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = (known after apply)
+      + dashboard_name = "borrowbox-dev-overview"
+      + id             = (known after apply)
+      + region         = "eu-north-1"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["alb-5xx"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "The load balancer itself returned 5xx (no healthy targets, timeouts)."
+      + alarm_name                            = "borrowbox-dev-alb-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_ELB_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 5
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["app-5xx"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "The application returned 5xx errors."
+      + alarm_name                            = "borrowbox-dev-app-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_Target_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 5
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["app-latency"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Average response time above 2 seconds for 15 minutes."
+      + alarm_name                            = "borrowbox-dev-app-latency"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "TargetResponseTime"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 2
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["eb-environment-degraded"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Elastic Beanstalk environment health is Degraded (20) or Severe (25)."
+      + alarm_name                            = "borrowbox-dev-eb-environment-degraded"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = {
+          + "EnvironmentName" = "borrowbox-dev"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "EnvironmentHealth"
+      + namespace                             = "AWS/ElasticBeanstalk"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 60
+      + region                                = "eu-north-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 20
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["events-backlog-old"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Oldest unprocessed notification is older than 5 minutes (Lambda stuck or failing)."
+      + alarm_name                            = "borrowbox-dev-events-backlog-old"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "QueueName" = "borrowbox-dev-events.fifo"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "ApproximateAgeOfOldestMessage"
+      + namespace                             = "AWS/SQS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 300
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["events-dlq-not-empty"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "A notification event failed 5 times and is parked in the DLQ: inspect and redrive."
+      + alarm_name                            = "borrowbox-dev-events-dlq-not-empty"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "QueueName" = "borrowbox-dev-events-dlq.fifo"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "ApproximateNumberOfMessagesVisible"
+      + namespace                             = "AWS/SQS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["jobs-dlq-not-empty"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "A scheduled jobs tick failed repeatedly (reminders/overdue checks not running)."
+      + alarm_name                            = "borrowbox-dev-jobs-dlq-not-empty"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "QueueName" = "borrowbox-dev-jobs-dlq"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "ApproximateNumberOfMessagesVisible"
+      + namespace                             = "AWS/SQS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-errors"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "The notify Lambda threw errors."
+      + alarm_name                            = "borrowbox-dev-lambda-errors"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "FunctionName" = "borrowbox-dev-notify"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "Errors"
+      + namespace                             = "AWS/Lambda"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-throttles"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "The notify Lambda was throttled."
+      + alarm_name                            = "borrowbox-dev-lambda-throttles"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "FunctionName" = "borrowbox-dev-notify"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "Throttles"
+      + namespace                             = "AWS/Lambda"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 0
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["rds-connections-high"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Database connections close to the db.t4g.micro limit."
+      + alarm_name                            = "borrowbox-dev-rds-connections-high"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "borrowbox-dev-postgres"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "DatabaseConnections"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 60
+      + treat_missing_data                    = "missing"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["rds-cpu-high"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Database CPU above 80% for 15 minutes."
+      + alarm_name                            = "borrowbox-dev-rds-cpu-high"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "borrowbox-dev-postgres"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 80
+      + treat_missing_data                    = "missing"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["rds-memory-low"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Database freeable memory below 64 MiB."
+      + alarm_name                            = "borrowbox-dev-rds-memory-low"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "borrowbox-dev-postgres"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "FreeableMemory"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Minimum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 67108864
+      + treat_missing_data                    = "missing"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"] will be created
+  + resource "aws_cloudwatch_metric_alarm" "this" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + alarm_description                     = "Less than 2 GiB of database storage left."
+      + alarm_name                            = "borrowbox-dev-rds-storage-low"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "borrowbox-dev-postgres"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "FreeStorageSpace"
+      + namespace                             = "AWS/RDS"
+      + ok_actions                            = [
+          + "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts",
+        ]
+      + period                                = 300
+      + region                                = "eu-north-1"
+      + statistic                             = "Minimum"
+      + tags_all                              = {
+          + "Course"      = "DSO303"
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "BorrowBox"
+          + "Repository"  = "TandinZangmo456/DSO303_Finals"
+        }
+      + threshold                             = 2147483648
+      + treat_missing_data                    = "missing"
+    }
+
+Plan: 16 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + eb_cname                   = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: dev.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "dev.tfplan"
+Releasing state lock. This may take a few moments...

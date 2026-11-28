@@ -1,0 +1,148 @@
+# CI/CD for BorrowBox -> AWS Elastic Beanstalk
+#
+#   pull request to main : test only
+#   push to main         : test -> build bundle -> deploy (rolling, zero downtime)
+#
+# No AWS keys are stored in GitHub. The deploy job gets a short-lived (1 h)
+# session by exchanging GitHub's OIDC token for the IAM role created by
+# infra/modules/cicd, which only trusts this repo's main branch.
+#
+# Repository variables (Settings -> Secrets and variables -> Actions -> Variables),
+# all non-secret, values from `terraform output` in infra/environments/dev:
+#   AWS_DEPLOY_ROLE_ARN   github_deploy_role_arn
+#   EB_ARTIFACTS_BUCKET   artifacts_bucket
+#   EB_APPLICATION_NAME   eb_application_name
+#   EB_ENVIRONMENT_NAME   eb_environment_name
+#   APP_URL               app_url
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: eu-north-1
+  NODE_VERSION: "22"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: borrowbox
+          POSTGRES_PASSWORD: ci_throwaway_password # CI-only container, not a real credential
+          POSTGRES_DB: borrowbox_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U borrowbox -d borrowbox_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://borrowbox:ci_throwaway_password@localhost:5432/borrowbox_test?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate -w @borrowbox/api
+      - run: npm run typecheck
+      - run: npm test -w @borrowbox/api
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest # x86_64, same as the t3 instances -> native modules match
+    timeout-minutes: 40
+    # No `environment:` here on purpose: it would change the OIDC "sub" claim to
+    # repo:<repo>:environment:<name> and no longer match the role's trust policy
+    # (repo:<repo>:ref:refs/heads/main).
+    concurrency:
+      group: deploy-dev
+      cancel-in-progress: false # never interrupt a rolling deployment
+    permissions:
+      contents: read
+      id-token: write # allow requesting the OIDC token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+
+      - name: Build Elastic Beanstalk bundle
+        id: bundle
+        run: |
+          VERSION="${GITHUB_SHA::12}-${GITHUB_RUN_NUMBER}"
+          ZIP="$(infra/scripts/build-eb-bundle.sh "$VERSION" | tail -1)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: gha-${{ github.run_id }}
+
+      - name: Upload bundle and create application version
+        env:
+          VERSION: ${{ steps.bundle.outputs.version }}
+          ZIP: ${{ steps.bundle.outputs.zip }}
+        run: |
+          KEY="bundles/borrowbox-${VERSION}.zip"
+          aws s3 cp "$ZIP" "s3://${{ vars.EB_ARTIFACTS_BUCKET }}/${KEY}" --only-show-errors
+          aws elasticbeanstalk create-application-version \
+            --application-name "${{ vars.EB_APPLICATION_NAME }}" \
+            --version-label "$VERSION" \
+            --description "${GITHUB_REPOSITORY}@${GITHUB_SHA::12} run ${GITHUB_RUN_NUMBER}" \
+            --source-bundle "S3Bucket=${{ vars.EB_ARTIFACTS_BUCKET }},S3Key=${KEY}" \
+            --process --no-cli-pager >/dev/null
+          for i in $(seq 30); do
+            STATUS=$(aws elasticbeanstalk describe-application-versions \
+              --application-name "${{ vars.EB_APPLICATION_NAME }}" --version-labels "$VERSION" \
+              --query 'ApplicationVersions[0].Status' --output text)
+            echo "version status: $STATUS"
+            [ "$STATUS" = "PROCESSED" ] && break
+            [ "$STATUS" = "FAILED" ] && exit 1
+            sleep 5
+          done
+
+      - name: Deploy (rolling with additional batch)
+        env:
+          VERSION: ${{ steps.bundle.outputs.version }}
+        run: |
+          aws elasticbeanstalk update-environment \
+            --environment-name "${{ vars.EB_ENVIRONMENT_NAME }}" \
+            --version-label "$VERSION" --no-cli-pager >/dev/null
+          aws elasticbeanstalk wait environment-updated --environment-names "${{ vars.EB_ENVIRONMENT_NAME }}"
+          read -r DEPLOYED HEALTH < <(aws elasticbeanstalk describe-environments \
+            --environment-names "${{ vars.EB_ENVIRONMENT_NAME }}" \
+            --query 'Environments[0].[VersionLabel,Health]' --output text)
+          echo "deployed=$DEPLOYED health=$HEALTH"
+          if [ "$DEPLOYED" != "$VERSION" ]; then
+            echo "::error::Deployment rolled back (running $DEPLOYED). See EB events."
+            aws elasticbeanstalk describe-events --environment-name "${{ vars.EB_ENVIRONMENT_NAME }}" \
+              --max-items 20 --query 'Events[].[EventDate,Severity,Message]' --output text
+            exit 1
+          fi
+
+      - name: Smoke test through CloudFront
+        run: |
+          for i in $(seq 12); do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' "${{ vars.APP_URL }}/health/ready")
+            echo "health/ready -> $CODE"
+            [ "$CODE" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1

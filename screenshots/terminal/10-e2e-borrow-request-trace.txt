@@ -1,0 +1,17 @@
+# End-to-end trace of one borrow request (correlationId 9b3796b1-94c7-429b-972b-2c692e008e53)
+# 1) API (Elastic Beanstalk instance log): POST /api/loans
+Nov 28 23:29:29 ip-10-20-10-72 web[2283]: {"level":"info","time":"2026-11-28T23:29:29.619Z","service":"api","req":{"method":"POST","url":"/api/loans"},"correlationId":"9b3796b1-94c7-429b-972b-2c692e008e53","userId":"4c2a3bbf-5db3-4308-982f-3dd2f0c9b51b","res":{"statusCode":201},"responseTime":73,"msg":"request completed"}
+
+# 2) SQS FIFO queue -> 3) Lambda borrowbox-dev-notify -> 4) SES
+2026-11-28T23:29:32.427Z
+8927e295-9de6-58f7-8eea-8110fbfe005a
+INFO
+{"level":"info","msg":"email sent","time":"2026-11-28T23:29:32.427Z","eventId":"a7726656-04b2-40ed-9db9-038d7324b18a","eventType":"LoanRequested","correlationId":"9b3796b1-94c7-429b-972b-2c692e008e53","messageId":"e0f13922-47bd-45aa-9435-edcf8d8a3a07","userId":"a9c68c34-6b81-4896-9794-37c44a308c16","subject":"New borrow request: Football boot"}
+
+
+# SES account sending stats
+{
+    "Max24HourSend": 200.0,
+    "MaxSendRate": 1.0,
+    "SentLast24Hours": 5.0
+}

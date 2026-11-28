@@ -10,3 +10,14 @@ apps/*/generated/
 apps/api/uploads/
 *.log
 .DS_Store
+
+# Terraform: providers, local state (bootstrap only), plans, real variable values
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+infra/environments/*/terraform.tfvars
+infra/**/*.auto.tfvars
+# Build artifacts for Elastic Beanstalk / Lambda
+infra/build/

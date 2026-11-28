@@ -45,7 +45,8 @@ const EnvSchema = z
     COOKIE_SAMESITE: z.enum(["strict", "lax", "none"]).default("strict"),
     COOKIE_DOMAIN: z.string().optional(),
 
-    EMAIL_DRIVER: z.enum(["smtp", "console"]).default("smtp"),
+    // smtp = nodemailer (Mailpit locally); ses = Amazon SES API with the instance role (no SMTP password).
+    EMAIL_DRIVER: z.enum(["smtp", "console", "ses"]).default("smtp"),
     EMAIL_FROM: z.string().min(3).default("BorrowBox <no-reply@borrowbox.local>"),
     SMTP_HOST: z.string().default("localhost"),
     SMTP_PORT: z.coerce.number().int().positive().default(1025),
@@ -79,7 +80,11 @@ const EnvSchema = z
     S3_FORCE_PATH_STYLE: bool.default(false),
     S3_ACCESS_KEY_ID: z.string().optional(),
     S3_SECRET_ACCESS_KEY: z.string().optional(),
+    // Set only for a public bucket/CDN. Unset = private bucket: browsers get
+    // short-lived presigned URLs via /api/photos/<key>.
     S3_PUBLIC_BASE_URL: z.string().url().optional(),
+    // Lifetime of the S3 presigned GET URL a photo request is redirected to.
+    PHOTO_PRESIGN_TTL_SECONDS: z.coerce.number().int().min(30).max(3600).default(300),
     MAX_PHOTO_MB: z.coerce.number().positive().max(20).default(5),
     MAX_PHOTOS_PER_ITEM: z.coerce.number().int().min(1).max(12).default(6),
 
@@ -99,6 +104,16 @@ const EnvSchema = z
     NOTIFIER_INTERNAL_URL: z.string().url().optional(),
     INTERNAL_API_TOKEN: z.string().min(32, "INTERNAL_API_TOKEN must be at least 32 characters").optional(),
 
+    // --- AWS deployment (all optional; unset locally) ---
+    // Events: when set, an outbox relay forwards outbox_events to this SQS FIFO queue.
+    EVENTS_QUEUE_URL: z.string().url().optional(),
+    // Scheduled jobs: when set, the API long-polls this queue for "run jobs" ticks (EventBridge Scheduler).
+    JOBS_QUEUE_URL: z.string().url().optional(),
+    // CloudFront adds this header; requests without it (i.e. not via our distribution) get 403.
+    ORIGIN_VERIFY_SECRET: z.string().min(16).optional(),
+    // Built web app (apps/web/dist) to serve from the same origin as the API.
+    WEB_DIST_DIR: z.string().optional(),
+
     AUTH_RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
     AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
     API_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(300),
@@ -116,10 +131,8 @@ const EnvSchema = z
         ctx.addIssue({ code: "custom", path: ["STORAGE_DRIVER"], message: "local storage not allowed in production; use s3" });
       }
     }
-    if (env.STORAGE_DRIVER === "s3") {
-      for (const key of ["S3_BUCKET", "S3_PUBLIC_BASE_URL"] as const) {
-        if (!env[key]) ctx.addIssue({ code: "custom", path: [key], message: "required when STORAGE_DRIVER=s3" });
-      }
+    if (env.STORAGE_DRIVER === "s3" && !env.S3_BUCKET) {
+      ctx.addIssue({ code: "custom", path: ["S3_BUCKET"], message: "required when STORAGE_DRIVER=s3" });
     }
     if (env.COOKIE_SAMESITE === "none" && env.COOKIE_SECURE === false) {
       ctx.addIssue({ code: "custom", path: ["COOKIE_SAMESITE"], message: "SameSite=None requires COOKIE_SECURE=true" });

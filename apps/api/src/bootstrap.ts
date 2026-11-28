@@ -2,6 +2,7 @@ import { loadEnv } from "./config/env.js";
 import type { InfraDeps } from "./container.js";
 import { createPrisma } from "./core/db.js";
 import { ConsoleEmailSender, SmtpEmailSender, type EmailSender } from "./core/email/email-sender.js";
+import { SesEmailSender } from "./core/email/ses-email-sender.js";
 import { OutboxEventPublisher } from "./core/events/outbox-event-publisher.js";
 import { createLogger } from "./core/logger.js";
 import { HttpNotifierClient, NullNotifierClient } from "./core/notifier-client.js";
@@ -16,7 +17,9 @@ export function createInfra(service: string): InfraDeps {
   const emailSender: EmailSender =
     env.EMAIL_DRIVER === "console"
       ? new ConsoleEmailSender(logger)
-      : new SmtpEmailSender(env.EMAIL_FROM, {
+      : env.EMAIL_DRIVER === "ses"
+        ? new SesEmailSender(env.EMAIL_FROM, process.env.AWS_REGION)
+        : new SmtpEmailSender(env.EMAIL_FROM, {
           host: env.SMTP_HOST,
           port: env.SMTP_PORT,
           secure: env.SMTP_SECURE,

@@ -1,0 +1,41 @@
+module.database.ephemeral.random_password.master: Opening...
+module.compute.ephemeral.random_password.jwt: Opening...
+module.database.ephemeral.random_password.master: Opening complete after 0s
+module.compute.ephemeral.random_password.jwt: Opening complete after 0s
+module.compute.ephemeral.random_password.jwt: Closing...
+module.compute.ephemeral.random_password.jwt: Closing complete after 0s
+module.compute.aws_elastic_beanstalk_environment.this: Creating...
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m10s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m20s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m30s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m40s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [00m50s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m00s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m10s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m21s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m31s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m41s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [01m51s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m01s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m11s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m23s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m33s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m43s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [02m53s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m03s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m13s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m23s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m33s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m44s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [03m54s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [04m04s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [04m14s elapsed]
+module.compute.aws_elastic_beanstalk_environment.this: Still creating... [04m24s elapsed]
+
+Error: waiting for Elastic Beanstalk Environment (e-zmcwm3irxq) create: couldn't find resource (21 retries)
+
+  with module.compute.aws_elastic_beanstalk_environment.this,
+  on ../../modules/compute/main.tf line 292, in resource "aws_elastic_beanstalk_environment" "this":
+ 292: resource "aws_elastic_beanstalk_environment" "this" {
+
+Releasing state lock. This may take a few moments...

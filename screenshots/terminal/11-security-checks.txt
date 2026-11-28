@@ -1,0 +1,19 @@
+$ curl -sI https://dtdpuf3qy8asm.cloudfront.net/health/ready   # via CloudFront
+HTTP/2 200 
+strict-transport-security: max-age=31536000; includeSubDomains
+x-cache: Miss from cloudfront
+via: 1.1 d6f522c03196a5114acad7a98a443dbc.cloudfront.net (CloudFront)
+
+$ curl -sI http://dtdpuf3qy8asm.cloudfront.net/   # plain HTTP is redirected
+HTTP/1.1 301 Moved Permanently
+Location: https://dtdpuf3qy8asm.cloudfront.net/
+
+$ curl -m 10 http://borrowbox-dev-589045.eu-north-1.elasticbeanstalk.com/   # direct to ALB, bypassing CloudFront
+result: HTTP 000 (000 = connection blocked by the ALB security group)
+
+$ curl https://<photos-bucket>.s3.eu-north-1.amazonaws.com/items/x.webp   # unsigned bucket access
+result: HTTP 403 (403 = private bucket)
+
+$ nc -zv -w 5 borrowbox-dev-postgres.cr8komoiwozs.eu-north-1.rds.amazonaws.com 5432   # DB from the internet
+nc: getaddrinfo for host "borrowbox-dev-postgres.cr8komoiwozs.eu-north-1.rds.amazonaws.com" port 5432: Name or service not known
+(not reachable from the internet: RDS has "Publicly accessible = No" (screenshot 11/12) and its DB subnets have no internet route (screenshot 04))

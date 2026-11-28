@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { createInfra } from "./bootstrap.js";
+import { loadAwsSecrets } from "./core/aws/secrets.js";
 import { buildContainer } from "./container.js";
+import { housekeeping } from "./core/housekeeping.js";
 import { runWithContext } from "./core/request-context.js";
 
 /**
@@ -14,20 +16,10 @@ import { runWithContext } from "./core/request-context.js";
  * returned loans; plus housekeeping of expired rows. Everything is idempotent,
  * so overlapping runs are harmless.
  */
+await loadAwsSecrets();
 const infra = createInfra("scheduler");
 const { env, logger, prisma } = infra;
 const c = buildContainer(infra);
-
-async function housekeeping() {
-  const now = new Date();
-  const [buckets, tokens, outbox] = await prisma.$transaction([
-    prisma.rateLimitBucket.deleteMany({ where: { resetAt: { lt: now } } }),
-    prisma.refreshToken.deleteMany({ where: { expiresAt: { lt: new Date(now.getTime() - 7 * 86_400_000) } } }),
-    // Processed events are kept a week for debugging; DEAD ones are kept until someone looks at them.
-    prisma.outboxEvent.deleteMany({ where: { status: "PROCESSED", processedAt: { lt: new Date(now.getTime() - 7 * 86_400_000) } } }),
-  ]);
-  return { rateLimitBuckets: buckets.count, refreshTokens: tokens.count, outboxEvents: outbox.count };
-}
 
 async function runOnce() {
   const runId = `scheduler-${randomUUID()}`;
@@ -36,7 +28,7 @@ async function runOnce() {
     const started = Date.now();
     try {
       const jobs = await c.loanJobs.runAll();
-      const cleaned = await housekeeping();
+      const cleaned = await housekeeping(prisma);
       logger.info({ jobs, cleaned, ms: Date.now() - started }, "Scheduler run complete");
     } catch (err) {
       logger.error({ err }, "Scheduler run failed");

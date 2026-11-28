@@ -1,0 +1,357 @@
+module.compute.ephemeral.random_password.jwt: Opening...
+module.database.ephemeral.random_password.master: Opening...
+module.compute.random_password.origin_verify: Creating...
+module.compute.ephemeral.random_password.jwt: Opening complete after 0s
+module.database.ephemeral.random_password.master: Opening complete after 0s
+module.compute.random_password.origin_verify: Creation complete after 0s [id=none]
+module.storage.aws_s3_bucket.photos: Creating...
+module.database.aws_db_parameter_group.this: Creating...
+module.compute.aws_secretsmanager_secret.app: Creating...
+module.monitoring.aws_sns_topic.alerts: Creating...
+module.messaging.aws_cloudwatch_log_group.notify: Creating...
+module.compute.aws_iam_role.instance: Creating...
+module.database.aws_secretsmanager_secret.db: Creating...
+module.network.aws_vpc.this: Creating...
+module.messaging.aws_sqs_queue.jobs_dlq: Creating...
+module.monitoring.aws_budgets_budget.monthly: Creating...
+module.database.aws_secretsmanager_secret.db: Creation complete after 2s [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1]
+module.messaging.aws_cloudwatch_log_group.notify: Creation complete after 2s [id=/aws/lambda/borrowbox-dev-notify]
+module.compute.aws_secretsmanager_secret.app: Creation complete after 2s [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4]
+module.network.aws_eip.nat: Creating...
+module.compute.aws_iam_role.service: Creating...
+module.messaging.aws_sqs_queue.events_dlq: Creating...
+module.monitoring.aws_sns_topic.alerts: Creation complete after 4s [id=arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts]
+module.messaging.aws_iam_role.notify: Creating...
+module.compute.aws_iam_role.instance: Creation complete after 4s [id=borrowbox-dev-eb-instance-role]
+module.cicd.aws_iam_openid_connect_provider.github[0]: Creating...
+module.database.aws_db_parameter_group.this: Creation complete after 4s [id=borrowbox-dev-pg17]
+module.network.aws_iam_role.flow[0]: Creating...
+module.network.aws_eip.nat: Creation complete after 3s [id=eipalloc-0b4945cf787939ff0]
+module.network.aws_cloudwatch_log_group.flow[0]: Creating...
+module.compute.aws_iam_role.service: Creation complete after 3s [id=borrowbox-dev-eb-service-role]
+module.messaging.aws_sesv2_email_identity.this["02230310.cst@rub.edu.bt"]: Creating...
+module.cicd.aws_iam_openid_connect_provider.github[0]: Creation complete after 2s [id=arn:aws:iam::589045388436:oidc-provider/token.actions.githubusercontent.com]
+module.messaging.aws_sesv2_email_identity.this["02230289.cst@rub.edu.bt"]: Creating...
+module.network.aws_cloudwatch_log_group.flow[0]: Creation complete after 1s [id=/vpc/borrowbox-dev/flow-logs]
+module.database.aws_secretsmanager_secret_version.db: Creating...
+module.messaging.aws_iam_role.notify: Creation complete after 2s [id=borrowbox-dev-notify-role]
+module.compute.aws_secretsmanager_secret_version.app: Creating...
+module.network.aws_iam_role.flow[0]: Creation complete after 2s [id=borrowbox-dev-vpc-flow-logs]
+module.monitoring.aws_sns_topic_subscription.email: Creating...
+module.network.aws_vpc.this: Creation complete after 7s [id=vpc-0445c76e6f554afd1]
+module.compute.aws_iam_instance_profile.instance: Creating...
+module.monitoring.aws_sns_topic_subscription.email: Creation complete after 1s [id=arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts:7f8d084c-6149-4069-9fa8-7a7c3681fe6d]
+module.compute.aws_iam_role_policy_attachment.instance_ssm: Creating...
+module.compute.aws_secretsmanager_secret_version.app: Creation complete after 1s [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4|terraform-kCawvw4RYYHQROUMy4g8ix6e0u]
+module.database.aws_secretsmanager_secret_version.db: Creation complete after 1s [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1|terraform-E4khjFL02MIMla5mLgamwyrHGG]
+module.compute.aws_iam_role_policy_attachment.instance_webtier: Creating...
+module.messaging.aws_iam_role.scheduler: Creating...
+module.storage.aws_s3_bucket.photos: Creation complete after 7s [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket.artifacts: Creating...
+module.messaging.aws_sesv2_email_identity.this["02230289.cst@rub.edu.bt"]: Creation complete after 2s [id=02230289.cst@rub.edu.bt]
+module.messaging.aws_sesv2_email_identity.this["02230310.cst@rub.edu.bt"]: Creation complete after 3s [id=02230310.cst@rub.edu.bt]
+module.compute.aws_iam_role_policy_attachment.service_updates: Creating...
+module.compute.aws_elastic_beanstalk_application.this: Creating...
+module.compute.aws_iam_role_policy_attachment.instance_ssm: Creation complete after 1s [id=borrowbox-dev-eb-instance-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.compute.aws_iam_role_policy_attachment.service_health: Creating...
+module.compute.aws_iam_role_policy_attachment.service_updates: Creation complete after 0s [id=borrowbox-dev-eb-service-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkManagedUpdatesCustomerRolePolicy]
+module.compute.aws_iam_role_policy_attachment.service_health: Creation complete after 0s [id=borrowbox-dev-eb-service-role/arn:aws:iam::aws:policy/service-role/AWSElasticBeanstalkEnhancedHealth]
+module.network.aws_security_group.db: Creating...
+module.network.data.aws_iam_policy_document.flow_write[0]: Reading...
+module.network.data.aws_iam_policy_document.flow_write[0]: Read complete after 0s [id=3755829165]
+module.network.aws_security_group.alb: Creating...
+module.messaging.aws_iam_role.scheduler: Creation complete after 1s [id=borrowbox-dev-scheduler-role]
+module.network.aws_internet_gateway.this: Creating...
+module.compute.aws_iam_role_policy_attachment.instance_webtier: Creation complete after 2s [id=borrowbox-dev-eb-instance-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkWebTier]
+module.network.aws_route_table.db: Creating...
+module.network.aws_internet_gateway.this: Creation complete after 2s [id=igw-05607b530ac3b37de]
+module.network.aws_security_group.app: Creating...
+module.monitoring.aws_budgets_budget.monthly: Still creating... [00m10s elapsed]
+module.messaging.aws_sqs_queue.jobs_dlq: Still creating... [00m10s elapsed]
+module.network.aws_route_table.db: Creation complete after 1s [id=rtb-01260aaf66b37f6a6]
+module.network.aws_default_security_group.this: Creating...
+module.compute.aws_elastic_beanstalk_application.this: Creation complete after 3s [id=borrowbox-dev]
+module.network.aws_flow_log.this[0]: Creating...
+module.monitoring.aws_budgets_budget.monthly: Creation complete after 12s [id=589045388436:borrowbox-dev-monthly]
+module.network.aws_subnet.public[1]: Creating...
+module.network.aws_flow_log.this[0]: Creation complete after 1s [id=fl-01386126ac44cdc93]
+module.network.aws_subnet.db[1]: Creating...
+module.messaging.aws_sqs_queue.events_dlq: Still creating... [00m10s elapsed]
+module.network.aws_security_group.alb: Creation complete after 4s [id=sg-022e10dfe2e333a06]
+module.network.aws_subnet.app[0]: Creating...
+module.network.aws_security_group.db: Creation complete after 4s [id=sg-0e92121d3442235a9]
+module.network.aws_subnet.db[0]: Creating...
+module.cicd.aws_s3_bucket.artifacts: Creation complete after 6s [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.network.aws_subnet.app[1]: Creating...
+module.network.aws_subnet.db[1]: Creation complete after 1s [id=subnet-09d53a5389f6e06fd]
+module.network.aws_subnet.public[1]: Creation complete after 1s [id=subnet-0b81dc870a83f4621]
+module.compute.ephemeral.random_password.jwt: Closing...
+module.compute.ephemeral.random_password.jwt: Closing complete after 0s
+module.network.aws_subnet.public[0]: Creating...
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Creating...
+module.network.aws_security_group.app: Creation complete after 4s [id=sg-0ccddae8174c840da]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.photos: Creating...
+module.network.aws_subnet.app[0]: Creation complete after 2s [id=subnet-04b8a0bc66e1b56ee]
+module.network.aws_subnet.db[0]: Creation complete after 2s [id=subnet-0e6fee3b0fab59e4c]
+module.storage.data.aws_iam_policy_document.photos: Reading...
+module.storage.aws_s3_bucket_public_access_block.photos: Creating...
+module.storage.data.aws_iam_policy_document.photos: Read complete after 0s [id=1844568274]
+module.storage.aws_s3_bucket_ownership_controls.photos: Creating...
+module.network.aws_default_security_group.this: Creation complete after 4s [id=sg-0d72509e00c5c86c6]
+module.network.aws_subnet.app[1]: Creation complete after 1s [id=subnet-046e0030a9ec4390c]
+module.cicd.data.aws_iam_policy_document.trust: Reading...
+module.cicd.data.aws_iam_policy_document.trust: Read complete after 0s [id=2862150348]
+module.network.aws_iam_role_policy.flow[0]: Creating...
+module.compute.aws_cloudfront_distribution.this: Creating...
+module.compute.aws_iam_instance_profile.instance: Creation complete after 8s [id=borrowbox-dev-eb-instance-profile]
+module.network.aws_route_table.public: Creating...
+module.network.aws_subnet.public[0]: Creation complete after 2s [id=subnet-02664bdeacb63977a]
+module.network.aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Creating...
+module.storage.aws_s3_bucket_public_access_block.photos: Creation complete after 1s [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.data.aws_iam_policy_document.artifacts_tls: Reading...
+module.cicd.data.aws_iam_policy_document.artifacts_tls: Read complete after 0s [id=3183711378]
+module.cicd.aws_s3_bucket_ownership_controls.artifacts: Creating...
+module.network.aws_iam_role_policy.flow[0]: Creation complete after 1s [id=borrowbox-dev-vpc-flow-logs:write-flow-logs]
+module.storage.aws_s3_bucket_ownership_controls.photos: Creation complete after 1s [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_public_access_block.artifacts: Creating...
+module.cicd.aws_s3_bucket_server_side_encryption_configuration.artifacts: Creating...
+module.storage.aws_s3_bucket_server_side_encryption_configuration.photos: Creation complete after 1s [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Creating...
+module.network.aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Creation complete after 0s [id=sgr-02fc23db24a5419b5]
+module.network.aws_vpc_security_group_egress_rule.app_https: Creating...
+module.network.aws_vpc_security_group_egress_rule.app_https: Creation complete after 1s [id=sgr-0000650440575fa2f]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Creating...
+module.cicd.aws_s3_bucket_ownership_controls.artifacts: Creation complete after 1s [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Creating...
+module.cicd.aws_s3_bucket_public_access_block.artifacts: Creation complete after 1s [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Creating...
+module.cicd.aws_s3_bucket_server_side_encryption_configuration.artifacts: Creation complete after 2s [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Creating...
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Creation complete after 1s [id=sgr-087b4b0b2cf7ba39d]
+module.network.aws_route_table_association.db[0]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Creation complete after 1s [id=sgr-0d017d70fdf5873fa]
+module.network.aws_route_table_association.db[1]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Creation complete after 1s [id=sgr-07c0a88dfaf4b2b82]
+module.cicd.aws_iam_role.deploy: Creating...
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Creation complete after 0s [id=sgr-073226226e16dbf3b]
+module.network.aws_nat_gateway.this: Creating...
+module.network.aws_route_table.public: Creation complete after 2s [id=rtb-057c230b01ad2915d]
+module.storage.aws_s3_bucket_policy.photos: Creating...
+module.network.aws_route_table_association.db[0]: Creation complete after 1s [id=rtbassoc-0e76962c9fa9e3276]
+module.storage.aws_s3_bucket_policy.photos: Creation complete after 3s [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.network.aws_route_table_association.db[1]: Creation complete after 3s [id=rtbassoc-0488f4439d411bfe5]
+module.cicd.aws_iam_role.deploy: Creation complete after 3s [id=borrowbox-dev-github-deploy]
+module.network.aws_route_table_association.public[1]: Creating...
+module.database.aws_db_subnet_group.this: Creating...
+module.network.aws_route_table_association.public[0]: Creating...
+module.cicd.aws_s3_bucket_policy.artifacts: Creating...
+module.messaging.aws_sqs_queue.jobs_dlq: Still creating... [00m20s elapsed]
+module.network.aws_route_table_association.public[1]: Creation complete after 1s [id=rtbassoc-094a47db51ade4547]
+module.network.aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-0b426e4b5a454e7d2]
+module.cicd.aws_s3_bucket_policy.artifacts: Creation complete after 1s [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.database.aws_db_subnet_group.this: Creation complete after 2s [id=borrowbox-dev-db]
+module.database.aws_db_instance.this: Creating...
+module.messaging.aws_sqs_queue.events_dlq: Still creating... [00m20s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Still creating... [00m10s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [00m10s elapsed]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [00m10s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [00m10s elapsed]
+module.messaging.aws_sqs_queue.jobs_dlq: Creation complete after 28s [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs-dlq]
+module.messaging.aws_sqs_queue.jobs: Creating...
+module.messaging.aws_sqs_queue.events_dlq: Creation complete after 28s [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events-dlq.fifo]
+module.messaging.aws_sqs_queue.events: Creating...
+module.database.aws_db_instance.this: Still creating... [00m10s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Still creating... [00m20s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [00m20s elapsed]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [00m20s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [00m20s elapsed]
+module.messaging.aws_sqs_queue.jobs: Still creating... [00m10s elapsed]
+module.messaging.aws_sqs_queue.events: Still creating... [00m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [00m20s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Still creating... [00m30s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [00m30s elapsed]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [00m30s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [00m30s elapsed]
+module.messaging.aws_sqs_queue.jobs: Still creating... [00m20s elapsed]
+module.messaging.aws_sqs_queue.events: Still creating... [00m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [00m30s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Still creating... [00m40s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [00m40s elapsed]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [00m40s elapsed]
+module.messaging.aws_sqs_queue.jobs: Creation complete after 27s [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs]
+module.network.aws_nat_gateway.this: Still creating... [00m40s elapsed]
+module.messaging.aws_sqs_queue.events: Creation complete after 28s [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo]
+module.messaging.data.aws_iam_policy_document.notify: Reading...
+module.messaging.data.aws_iam_policy_document.scheduler: Reading...
+module.messaging.data.aws_iam_policy_document.scheduler: Read complete after 0s [id=2652296415]
+module.messaging.data.aws_iam_policy_document.notify: Read complete after 0s [id=2284589026]
+module.messaging.aws_sqs_queue_redrive_allow_policy.events_dlq: Creating...
+module.messaging.aws_sqs_queue_redrive_allow_policy.jobs_dlq: Creating...
+module.messaging.aws_scheduler_schedule.jobs: Creating...
+module.messaging.aws_iam_role_policy.scheduler: Creating...
+module.messaging.aws_iam_role_policy.notify: Creating...
+module.messaging.aws_iam_role_policy.notify: Creation complete after 1s [id=borrowbox-dev-notify-role:notify-least-privilege]
+module.messaging.aws_iam_role_policy.scheduler: Creation complete after 1s [id=borrowbox-dev-scheduler-role:send-job-ticks]
+module.messaging.aws_scheduler_schedule.jobs: Creation complete after 1s [id=default/borrowbox-dev-loan-jobs]
+module.compute.data.aws_iam_policy_document.app: Reading...
+module.compute.data.aws_iam_policy_document.app: Read complete after 0s [id=986432751]
+module.compute.aws_iam_role_policy.app: Creating...
+module.compute.aws_iam_role_policy.app: Creation complete after 1s [id=borrowbox-dev-eb-instance-role:borrowbox-app]
+module.database.aws_db_instance.this: Still creating... [00m40s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Still creating... [00m50s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [00m50s elapsed]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [00m50s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [00m50s elapsed]
+module.messaging.aws_sqs_queue_redrive_allow_policy.jobs_dlq: Still creating... [00m10s elapsed]
+module.messaging.aws_sqs_queue_redrive_allow_policy.events_dlq: Still creating... [00m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [00m50s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Still creating... [01m00s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [01m00s elapsed]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Creation complete after 1m0s [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [01m00s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [01m00s elapsed]
+module.messaging.aws_sqs_queue_redrive_allow_policy.jobs_dlq: Still creating... [00m20s elapsed]
+module.messaging.aws_sqs_queue_redrive_allow_policy.events_dlq: Still creating... [00m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [01m00s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [01m10s elapsed]
+module.messaging.aws_sqs_queue_redrive_allow_policy.jobs_dlq: Creation complete after 27s [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs-dlq]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Still creating... [01m10s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [01m10s elapsed]
+module.messaging.aws_sqs_queue_redrive_allow_policy.events_dlq: Creation complete after 30s [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events-dlq.fifo]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Creation complete after 1m13s [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.database.aws_db_instance.this: Still creating... [01m10s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [01m20s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [01m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [01m20s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [01m30s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [01m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [01m30s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [01m40s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [01m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [01m40s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [01m50s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [01m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [01m50s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [02m00s elapsed]
+module.network.aws_nat_gateway.this: Still creating... [02m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [02m00s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [02m10s elapsed]
+module.network.aws_nat_gateway.this: Creation complete after 2m9s [id=nat-029eacd2073c0012e]
+module.network.aws_route_table.app: Creating...
+module.network.aws_route_table.app: Creation complete after 2s [id=rtb-0cf9dd7315e4d7b37]
+module.network.aws_route_table_association.app[1]: Creating...
+module.network.aws_route_table_association.app[0]: Creating...
+module.network.aws_vpc_endpoint.s3: Creating...
+module.database.aws_db_instance.this: Still creating... [02m10s elapsed]
+module.network.aws_route_table_association.app[1]: Creation complete after 2s [id=rtbassoc-0dfbf9c6d07457cd7]
+module.network.aws_route_table_association.app[0]: Creation complete after 2s [id=rtbassoc-04a15689827e440d3]
+module.compute.aws_cloudfront_distribution.this: Still creating... [02m20s elapsed]
+module.network.aws_vpc_endpoint.s3: Creation complete after 9s [id=vpce-062837866d253745c]
+module.database.aws_db_instance.this: Still creating... [02m20s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [02m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [02m30s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [02m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [02m40s elapsed]
+module.compute.aws_cloudfront_distribution.this: Still creating... [02m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [02m50s elapsed]
+module.compute.aws_cloudfront_distribution.this: Creation complete after 2m58s [id=E1ZNYS4BC9V1JC]
+module.messaging.aws_lambda_function.notify: Creating...
+module.database.aws_db_instance.this: Still creating... [03m00s elapsed]
+module.messaging.aws_lambda_function.notify: Creation complete after 8s [id=borrowbox-dev-notify]
+module.messaging.aws_lambda_event_source_mapping.notify: Creating...
+module.database.aws_db_instance.this: Still creating... [03m10s elapsed]
+module.messaging.aws_lambda_event_source_mapping.notify: Still creating... [00m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [03m20s elapsed]
+module.messaging.aws_lambda_event_source_mapping.notify: Still creating... [00m20s elapsed]
+module.messaging.aws_lambda_event_source_mapping.notify: Creation complete after 27s [id=fea4abf3-7ff4-4bc8-8fb1-b1e894a1a1c2]
+module.database.aws_db_instance.this: Still creating... [03m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [03m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [03m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [04m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [04m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [04m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [04m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [04m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [04m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [05m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [05m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [05m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [05m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [05m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [05m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [06m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [06m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [06m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [06m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [06m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [06m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [07m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [07m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [07m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [07m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [07m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [07m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [08m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [08m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [08m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [08m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [08m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [08m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [09m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [09m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [09m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [09m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [09m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [09m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [10m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [10m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [10m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [10m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [10m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [10m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [11m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [11m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [11m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [11m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [11m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [11m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [12m00s elapsed]
+module.database.aws_db_instance.this: Still creating... [12m10s elapsed]
+module.database.aws_db_instance.this: Still creating... [12m20s elapsed]
+module.database.aws_db_instance.this: Still creating... [12m30s elapsed]
+module.database.aws_db_instance.this: Still creating... [12m40s elapsed]
+module.database.aws_db_instance.this: Still creating... [12m50s elapsed]
+module.database.aws_db_instance.this: Still creating... [13m01s elapsed]
+module.database.aws_db_instance.this: Still creating... [13m11s elapsed]
+module.database.aws_db_instance.this: Still creating... [13m21s elapsed]
+module.database.aws_db_instance.this: Still creating... [13m31s elapsed]
+module.database.aws_db_instance.this: Still creating... [13m41s elapsed]
+module.database.aws_db_instance.this: Still creating... [13m52s elapsed]
+module.database.aws_db_instance.this: Still creating... [14m03s elapsed]
+module.database.aws_db_instance.this: Still creating... [14m14s elapsed]
+module.database.aws_db_instance.this: Still creating... [14m24s elapsed]
+module.database.aws_db_instance.this: Still creating... [14m34s elapsed]
+module.database.aws_db_instance.this: Still creating... [14m44s elapsed]
+module.database.aws_db_instance.this: Still creating... [14m54s elapsed]
+module.database.aws_db_instance.this: Still creating... [15m05s elapsed]
+module.database.aws_db_instance.this: Still creating... [15m17s elapsed]
+module.database.aws_db_instance.this: Still creating... [15m27s elapsed]
+module.database.aws_db_instance.this: Still creating... [15m37s elapsed]
+module.database.aws_db_instance.this: Still creating... [15m47s elapsed]
+module.database.aws_db_instance.this: Still creating... [15m57s elapsed]
+module.database.aws_db_instance.this: Still creating... [16m07s elapsed]
+module.database.aws_db_instance.this: Still creating... [16m17s elapsed]
+module.database.aws_db_instance.this: Still creating... [16m27s elapsed]
+module.database.aws_db_instance.this: Still creating... [16m37s elapsed]
+module.database.aws_db_instance.this: Still creating... [16m47s elapsed]
+module.database.aws_db_instance.this: Still creating... [16m57s elapsed]
+module.database.aws_db_instance.this: Creation complete after 17m1s [id=db-NO7MPDFXHJE3P7VMDM5YFNN5TM]
+module.compute.aws_elastic_beanstalk_environment.this: Creating...
+
+Error: creating Elastic Beanstalk Environment (borrowbox-dev): operation error Elastic Beanstalk: CreateEnvironment, https response error StatusCode: 400, RequestID: 24191255-3e7d-4de0-b3c8-6335f689982c, api error ConfigurationValidationException: Configuration validation exception: Invalid option specification (Namespace: 'aws:elasticbeanstalk:environment:process', OptionName: 'DeregistrationTimeout'): Unknown configuration setting.
+
+  with module.compute.aws_elastic_beanstalk_environment.this,
+  on ../../modules/compute/main.tf line 293, in resource "aws_elastic_beanstalk_environment" "this":
+ 293: resource "aws_elastic_beanstalk_environment" "this" {
+
+Releasing state lock. This may take a few moments...
