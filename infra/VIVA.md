@@ -48,7 +48,7 @@ rotating temporary credentials from IMDSv2. No access keys exist.
 
 **How does GitHub deploy without keys?** OIDC: GitHub signs a JWT; AWS STS verifies it
 against the registered provider and the role's trust policy (`aud` = sts.amazonaws.com,
-`sub` = this repo's main branch) and returns 1-hour credentials.
+`sub` = this repo's main branch, in GitHub's immutable format with owner/repo IDs) and returns 1-hour credentials.
 
 **Why SQS FIFO? Why the outbox?** The outbox makes "change + event" atomic (same DB
 transaction), so no lost or phantom emails. FIFO with MessageGroupId = loanId keeps a

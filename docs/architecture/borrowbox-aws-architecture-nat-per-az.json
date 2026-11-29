@@ -1,0 +1,2169 @@
+{
+  "format": "aws-architecture-lab",
+  "version": 2,
+  "applicationRelease": null,
+  "savedAt": "2026-11-29T10:18:33.388890+00:00",
+  "state": {
+    "draftName": "BorrowBox - AWS deployment (eu-north-1, dev)",
+    "nodes": [
+      {
+        "id": "box-region",
+        "type": "boundaryNode",
+        "position": {
+          "x": 330,
+          "y": 20
+        },
+        "data": {
+          "label": "Region eu-north-1 (Stockholm)",
+          "boundaryType": "region",
+          "width": 1700,
+          "height": 1120
+        },
+        "style": {
+          "width": 1700,
+          "height": 1120
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -3,
+        "measured": {
+          "width": 1700,
+          "height": 1120
+        }
+      },
+      {
+        "id": "box-vpc",
+        "type": "boundaryNode",
+        "position": {
+          "x": 360,
+          "y": 80
+        },
+        "data": {
+          "label": "VPC borrowbox-dev 10.20.0.0/16",
+          "boundaryType": "vpc",
+          "width": 900,
+          "height": 1030,
+          "cidr": "10.20.0.0/16"
+        },
+        "style": {
+          "width": 900,
+          "height": 1030
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -2,
+        "measured": {
+          "width": 900,
+          "height": 1030
+        }
+      },
+      {
+        "id": "box-az-a",
+        "type": "boundaryNode",
+        "position": {
+          "x": 380,
+          "y": 140
+        },
+        "data": {
+          "label": "Availability Zone eu-north-1a",
+          "boundaryType": "az",
+          "width": 420,
+          "height": 860
+        },
+        "style": {
+          "width": 420,
+          "height": 860
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -1,
+        "measured": {
+          "width": 420,
+          "height": 860
+        }
+      },
+      {
+        "id": "box-az-b",
+        "type": "boundaryNode",
+        "position": {
+          "x": 820,
+          "y": 140
+        },
+        "data": {
+          "label": "Availability Zone eu-north-1b",
+          "boundaryType": "az",
+          "width": 420,
+          "height": 860
+        },
+        "style": {
+          "width": 420,
+          "height": 860
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": -1,
+        "measured": {
+          "width": 420,
+          "height": 860
+        }
+      },
+      {
+        "id": "box-pub-a",
+        "type": "boundaryNode",
+        "position": {
+          "x": 400,
+          "y": 190
+        },
+        "data": {
+          "label": "Public subnet A 10.20.0.0/24",
+          "boundaryType": "public_subnet",
+          "width": 380,
+          "height": 200,
+          "cidr": "10.20.0.0/24"
+        },
+        "style": {
+          "width": 380,
+          "height": 200
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0,
+        "measured": {
+          "width": 380,
+          "height": 200
+        }
+      },
+      {
+        "id": "box-app-a",
+        "type": "boundaryNode",
+        "position": {
+          "x": 400,
+          "y": 420
+        },
+        "data": {
+          "label": "Private app subnet A 10.20.10.0/24",
+          "boundaryType": "private_subnet",
+          "width": 380,
+          "height": 290,
+          "cidr": "10.20.10.0/24"
+        },
+        "style": {
+          "width": 380,
+          "height": 290
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0,
+        "measured": {
+          "width": 380,
+          "height": 290
+        }
+      },
+      {
+        "id": "box-db-a",
+        "type": "boundaryNode",
+        "position": {
+          "x": 400,
+          "y": 740
+        },
+        "data": {
+          "label": "Private DB subnet A 10.20.20.0/24 (no internet route)",
+          "boundaryType": "private_subnet",
+          "width": 380,
+          "height": 230,
+          "cidr": "10.20.20.0/24"
+        },
+        "style": {
+          "width": 380,
+          "height": 230
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0,
+        "measured": {
+          "width": 380,
+          "height": 230
+        }
+      },
+      {
+        "id": "box-pub-b",
+        "type": "boundaryNode",
+        "position": {
+          "x": 840,
+          "y": 190
+        },
+        "data": {
+          "label": "Public subnet B 10.20.1.0/24",
+          "boundaryType": "public_subnet",
+          "width": 380,
+          "height": 200,
+          "cidr": "10.20.1.0/24"
+        },
+        "style": {
+          "width": 380,
+          "height": 200
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0,
+        "measured": {
+          "width": 380,
+          "height": 200
+        }
+      },
+      {
+        "id": "box-app-b",
+        "type": "boundaryNode",
+        "position": {
+          "x": 840,
+          "y": 420
+        },
+        "data": {
+          "label": "Private app subnet B 10.20.11.0/24",
+          "boundaryType": "private_subnet",
+          "width": 380,
+          "height": 290,
+          "cidr": "10.20.11.0/24"
+        },
+        "style": {
+          "width": 380,
+          "height": 290
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0,
+        "measured": {
+          "width": 380,
+          "height": 290
+        }
+      },
+      {
+        "id": "box-db-b",
+        "type": "boundaryNode",
+        "position": {
+          "x": 840,
+          "y": 740
+        },
+        "data": {
+          "label": "Private DB subnet B 10.20.21.0/24 (no internet route)",
+          "boundaryType": "private_subnet",
+          "width": 380,
+          "height": 230,
+          "cidr": "10.20.21.0/24"
+        },
+        "style": {
+          "width": 380,
+          "height": 230
+        },
+        "draggable": true,
+        "selectable": true,
+        "zIndex": 0,
+        "measured": {
+          "width": 380,
+          "height": 230
+        }
+      },
+      {
+        "id": "node-user",
+        "type": "serviceNode",
+        "position": {
+          "x": 40,
+          "y": 380
+        },
+        "data": {
+          "serviceId": "user",
+          "label": "Borrowers / Lenders / Admin (browser)",
+          "category": "Client / Ingress",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "node-cf",
+        "type": "serviceNode",
+        "position": {
+          "x": 170,
+          "y": 380
+        },
+        "data": {
+          "serviceId": "cloudfront",
+          "label": "CloudFront (HTTPS, adds secret X-Origin-Verify header)",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "notes": "Default *.cloudfront.net certificate; only origin is the ALB"
+        }
+      },
+      {
+        "id": "node-inbox",
+        "type": "serviceNode",
+        "position": {
+          "x": 2100,
+          "y": 330
+        },
+        "data": {
+          "serviceId": "user",
+          "label": "Email inboxes (users + ops alerts)",
+          "category": "Client / Ingress",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "node-igw",
+        "type": "serviceNode",
+        "position": {
+          "x": 760,
+          "y": 95
+        },
+        "data": {
+          "serviceId": "internet_gateway",
+          "label": "Internet Gateway",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-alb",
+        "type": "serviceNode",
+        "position": {
+          "x": 430,
+          "y": 250
+        },
+        "data": {
+          "serviceId": "alb",
+          "label": "Application Load Balancer (SG: CloudFront prefix list only)",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "public",
+          "replicas": 2,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-nat-a",
+        "type": "serviceNode",
+        "position": {
+          "x": 620,
+          "y": 300
+        },
+        "data": {
+          "serviceId": "nat_gateway",
+          "label": "NAT Gateway A (egress for AZ-A)",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "AZ-A",
+          "subnet": "public",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "node-nat-b",
+        "type": "serviceNode",
+        "position": {
+          "x": 1060,
+          "y": 300
+        },
+        "data": {
+          "serviceId": "nat_gateway",
+          "label": "NAT Gateway B (egress for AZ-B)",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "AZ-B",
+          "subnet": "public",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "node-ec2-a",
+        "type": "serviceNode",
+        "position": {
+          "x": 440,
+          "y": 470
+        },
+        "data": {
+          "serviceId": "ec2",
+          "label": "EB instance A (t3.micro, Node 22: API + React + outbox relay + jobs consumer)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "AZ-A",
+          "subnet": "private",
+          "replicas": 1,
+          "multiAz": false,
+          "iamRole": {
+            "id": "borrowbox-dev-eb-instance",
+            "trustPolicy": {
+              "id": "borrowbox-dev-eb-instance-trust",
+              "kind": "trust",
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRole"
+                  ],
+                  "resources": [],
+                  "principals": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              ]
+            },
+            "identityPolicies": [
+              {
+                "id": "borrowbox-dev-eb-instance-permissions",
+                "kind": "identity",
+                "statements": [
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "s3:GetObject",
+                      "s3:PutObject",
+                      "s3:DeleteObject"
+                    ],
+                    "resources": [
+                      "arn:aws:s3:::node-s3-photos"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:SendMessage",
+                      "sqs:GetQueueAttributes"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:::node-sqs-events"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:ReceiveMessage",
+                      "sqs:DeleteMessage",
+                      "sqs:ChangeMessageVisibility",
+                      "sqs:GetQueueAttributes"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:::node-sqs-jobs"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "secretsmanager:GetSecretValue"
+                    ],
+                    "resources": [
+                      "arn:aws:secrets_manager:::node-secrets"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "logs:CreateLogStream",
+                      "logs:PutLogEvents",
+                      "cloudwatch:PutMetricData"
+                    ],
+                    "resources": [
+                      "arn:aws:cloudwatch:::node-cw"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "node-ec2-b",
+        "type": "serviceNode",
+        "position": {
+          "x": 880,
+          "y": 470
+        },
+        "data": {
+          "serviceId": "ec2",
+          "label": "EB instance B (t3.micro, Node 22: API + React + outbox relay + jobs consumer)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "AZ-B",
+          "subnet": "private",
+          "replicas": 1,
+          "multiAz": false,
+          "iamRole": {
+            "id": "borrowbox-dev-eb-instance",
+            "trustPolicy": {
+              "id": "borrowbox-dev-eb-instance-trust",
+              "kind": "trust",
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRole"
+                  ],
+                  "resources": [],
+                  "principals": [
+                    "ec2.amazonaws.com"
+                  ]
+                }
+              ]
+            },
+            "identityPolicies": [
+              {
+                "id": "borrowbox-dev-eb-instance-permissions",
+                "kind": "identity",
+                "statements": [
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "s3:GetObject",
+                      "s3:PutObject",
+                      "s3:DeleteObject"
+                    ],
+                    "resources": [
+                      "arn:aws:s3:::node-s3-photos"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:SendMessage",
+                      "sqs:GetQueueAttributes"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:::node-sqs-events"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:ReceiveMessage",
+                      "sqs:DeleteMessage",
+                      "sqs:ChangeMessageVisibility",
+                      "sqs:GetQueueAttributes"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:::node-sqs-jobs"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "secretsmanager:GetSecretValue"
+                    ],
+                    "resources": [
+                      "arn:aws:secrets_manager:::node-secrets"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "logs:CreateLogStream",
+                      "logs:PutLogEvents",
+                      "cloudwatch:PutMetricData"
+                    ],
+                    "resources": [
+                      "arn:aws:cloudwatch:::node-cw"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "node-asg",
+        "type": "serviceNode",
+        "position": {
+          "x": 640,
+          "y": 610
+        },
+        "data": {
+          "serviceId": "ec2_auto_scaling",
+          "label": "Auto Scaling group (min 2 / max 4, rolling + additional batch)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "private",
+          "replicas": 1,
+          "multiAz": true,
+          "autoScalingEnabled": true,
+          "minReplicas": 2,
+          "maxReplicas": 4
+        }
+      },
+      {
+        "id": "node-rds-a",
+        "type": "serviceNode",
+        "position": {
+          "x": 440,
+          "y": 800
+        },
+        "data": {
+          "serviceId": "rds",
+          "label": "RDS PostgreSQL 17 Multi-AZ (primary now in 1a; db.t4g.micro, encrypted, TLS forced)",
+          "category": "Databases",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "private",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-rds-b",
+        "type": "serviceNode",
+        "position": {
+          "x": 880,
+          "y": 800
+        },
+        "data": {
+          "serviceId": "rds",
+          "label": "RDS standby (Multi-AZ synchronous replica)",
+          "category": "Databases",
+          "health": "healthy",
+          "az": "AZ-B",
+          "subnet": "private",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-s3ep",
+        "type": "serviceNode",
+        "position": {
+          "x": 740,
+          "y": 1030
+        },
+        "data": {
+          "serviceId": "s3_gateway_endpoint",
+          "label": "S3 Gateway endpoint (free, private route to S3)",
+          "category": "Networking & Content Delivery",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "private",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-secrets",
+        "type": "serviceNode",
+        "position": {
+          "x": 1310,
+          "y": 110
+        },
+        "data": {
+          "serviceId": "secrets_manager",
+          "label": "Secrets Manager (db-credentials + app secret: JWT key, origin token)",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-ssm",
+        "type": "serviceNode",
+        "position": {
+          "x": 1520,
+          "y": 110
+        },
+        "data": {
+          "serviceId": "systems_manager",
+          "label": "SSM Session Manager (no SSH, admin bootstrap)",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-sqs-events",
+        "type": "serviceNode",
+        "position": {
+          "x": 1310,
+          "y": 300
+        },
+        "data": {
+          "serviceId": "sqs",
+          "label": "SQS FIFO events.fifo (outbox events, ordered per loan)",
+          "category": "Integration & Messaging",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-sqs-events-dlq",
+        "type": "serviceNode",
+        "position": {
+          "x": 1310,
+          "y": 440
+        },
+        "data": {
+          "serviceId": "sqs_dlq",
+          "label": "events-dlq.fifo",
+          "category": "Integration & Messaging",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-lambda",
+        "type": "serviceNode",
+        "position": {
+          "x": 1520,
+          "y": 300
+        },
+        "data": {
+          "serviceId": "lambda",
+          "label": "Lambda notify (email renderer)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "iamRole": {
+            "id": "borrowbox-dev-notify",
+            "trustPolicy": {
+              "id": "borrowbox-dev-notify-trust",
+              "kind": "trust",
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRole"
+                  ],
+                  "resources": [],
+                  "principals": [
+                    "lambda.amazonaws.com"
+                  ]
+                }
+              ]
+            },
+            "identityPolicies": [
+              {
+                "id": "borrowbox-dev-notify-permissions",
+                "kind": "identity",
+                "statements": [
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:ReceiveMessage",
+                      "sqs:DeleteMessage",
+                      "sqs:ChangeMessageVisibility",
+                      "sqs:GetQueueAttributes"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:::node-sqs-events"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "ses:SendEmail"
+                    ],
+                    "resources": [
+                      "arn:aws:ses:::node-ses"
+                    ]
+                  },
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "logs:CreateLogStream",
+                      "logs:PutLogEvents"
+                    ],
+                    "resources": [
+                      "arn:aws:cloudwatch:::node-cw"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "node-ses",
+        "type": "serviceNode",
+        "position": {
+          "x": 1730,
+          "y": 300
+        },
+        "data": {
+          "serviceId": "ses",
+          "label": "Amazon SES (transactional email)",
+          "category": "Business Applications",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-scheduler",
+        "type": "serviceNode",
+        "position": {
+          "x": 1310,
+          "y": 600
+        },
+        "data": {
+          "serviceId": "eventbridge_scheduler",
+          "label": "EventBridge Scheduler (every 15 min, Asia/Thimphu)",
+          "category": "Integration & Messaging",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true,
+          "iamRole": {
+            "id": "borrowbox-dev-scheduler-role",
+            "trustPolicy": {
+              "id": "borrowbox-dev-scheduler-role-trust",
+              "kind": "trust",
+              "statements": [
+                {
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRole"
+                  ],
+                  "resources": [],
+                  "principals": [
+                    "scheduler.amazonaws.com"
+                  ]
+                }
+              ]
+            },
+            "identityPolicies": [
+              {
+                "id": "borrowbox-dev-scheduler-role-permissions",
+                "kind": "identity",
+                "statements": [
+                  {
+                    "effect": "Allow",
+                    "actions": [
+                      "sqs:SendMessage"
+                    ],
+                    "resources": [
+                      "arn:aws:sqs:::node-sqs-jobs"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "node-sqs-jobs",
+        "type": "serviceNode",
+        "position": {
+          "x": 1520,
+          "y": 600
+        },
+        "data": {
+          "serviceId": "sqs",
+          "label": "SQS jobs queue (reminders, overdue, expiry)",
+          "category": "Integration & Messaging",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-sqs-jobs-dlq",
+        "type": "serviceNode",
+        "position": {
+          "x": 1730,
+          "y": 600
+        },
+        "data": {
+          "serviceId": "sqs_dlq",
+          "label": "jobs-dlq",
+          "category": "Integration & Messaging",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-s3-photos",
+        "type": "serviceNode",
+        "position": {
+          "x": 1310,
+          "y": 800
+        },
+        "data": {
+          "serviceId": "s3",
+          "label": "S3 photos bucket (private, presigned URLs, SSE)",
+          "category": "Storage",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-cw",
+        "type": "serviceNode",
+        "position": {
+          "x": 1310,
+          "y": 980
+        },
+        "data": {
+          "serviceId": "cloudwatch",
+          "label": "CloudWatch (logs, dashboard, alarms, VPC flow logs)",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-sns",
+        "type": "serviceNode",
+        "position": {
+          "x": 1520,
+          "y": 980
+        },
+        "data": {
+          "serviceId": "sns",
+          "label": "SNS alerts topic (email subscription -> ops inbox)",
+          "category": "Integration & Messaging",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "node-budgets",
+        "type": "serviceNode",
+        "position": {
+          "x": 1730,
+          "y": 980
+        },
+        "data": {
+          "serviceId": "budgets",
+          "label": "AWS Budgets (monthly cost alert)",
+          "category": "Cloud Financial Management",
+          "health": "healthy",
+          "az": "Multi-AZ",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": true
+        }
+      },
+      {
+        "id": "wf-dev",
+        "type": "serviceNode",
+        "position": {
+          "x": 40,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "developer",
+          "label": "Developer (feature branch -> pull request -> merge to main)",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false,
+          "customConfig": {
+            "branch": "main"
+          }
+        }
+      },
+      {
+        "id": "wf-repo",
+        "type": "serviceNode",
+        "position": {
+          "x": 260,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "github",
+          "label": "GitHub repo DSO303_Finals (main = release branch)",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false,
+          "customConfig": {
+            "branch": "main"
+          }
+        }
+      },
+      {
+        "id": "wf-actions",
+        "type": "serviceNode",
+        "position": {
+          "x": 480,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "github",
+          "label": "GitHub Actions deploy.yml (PR: test only; push to main: test + deploy; one deploy at a time)",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-test",
+        "type": "serviceNode",
+        "position": {
+          "x": 700,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "github",
+          "label": "job test: npm ci -> prisma generate -> typecheck -> Vitest + supertest",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-pg",
+        "type": "serviceNode",
+        "position": {
+          "x": 700,
+          "y": 1610
+        },
+        "data": {
+          "serviceId": "docker_hub",
+          "label": "postgres:17-alpine service container (throwaway test DB)",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-build",
+        "type": "serviceNode",
+        "position": {
+          "x": 920,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "github",
+          "label": "job deploy: build EB bundle (API + React build, version = sha-run-attempt)",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-oidc",
+        "type": "serviceNode",
+        "position": {
+          "x": 920,
+          "y": 1230
+        },
+        "data": {
+          "serviceId": "iam",
+          "label": "IAM OIDC: GitHub token -> deploy role (main only, 1 h, no stored keys)",
+          "category": "Security, Identity & Compliance",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-artifacts",
+        "type": "serviceNode",
+        "position": {
+          "x": 920,
+          "y": 1610
+        },
+        "data": {
+          "serviceId": "s3",
+          "label": "S3 artifacts: bundles/borrowbox-<version>.zip",
+          "category": "Storage",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-eb",
+        "type": "serviceNode",
+        "position": {
+          "x": 1140,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "elastic_beanstalk",
+          "label": "Elastic Beanstalk: new app version + UpdateEnvironment (rolling with additional batch)",
+          "category": "Compute",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-cfn",
+        "type": "serviceNode",
+        "position": {
+          "x": 1140,
+          "y": 1230
+        },
+        "data": {
+          "serviceId": "cloudformation",
+          "label": "CloudFormation stack awseb-* (applied by EB)",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-trail",
+        "type": "serviceNode",
+        "position": {
+          "x": 1140,
+          "y": 1610
+        },
+        "data": {
+          "serviceId": "cloudtrail",
+          "label": "CloudTrail: who deployed what, when",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-health",
+        "type": "serviceNode",
+        "position": {
+          "x": 1360,
+          "y": 1230
+        },
+        "data": {
+          "serviceId": "cloudwatch",
+          "label": "EB enhanced health: failed batch -> rollback; job fails if live version != new",
+          "category": "Management & Governance",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-smoke",
+        "type": "serviceNode",
+        "position": {
+          "x": 1360,
+          "y": 1420
+        },
+        "data": {
+          "serviceId": "github",
+          "label": "smoke test: GET /health/ready via CloudFront must return 200",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-ops",
+        "type": "serviceNode",
+        "position": {
+          "x": 40,
+          "y": 1800
+        },
+        "data": {
+          "serviceId": "developer",
+          "label": "Operator: terraform plan -> review -> apply (tf.sh, IAM user, never root)",
+          "category": "Third-Party & External",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      },
+      {
+        "id": "wf-tfstate",
+        "type": "serviceNode",
+        "position": {
+          "x": 260,
+          "y": 1800
+        },
+        "data": {
+          "serviceId": "s3",
+          "label": "Terraform state in S3 (encrypted, S3-native lockfile)",
+          "category": "Storage",
+          "health": "healthy",
+          "az": "Edge / Global",
+          "subnet": "global",
+          "replicas": 1,
+          "multiAz": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-node-user-node-cf",
+        "source": "node-user",
+        "target": "node-cf",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 10000,
+          "stepNumber": 1
+        }
+      },
+      {
+        "id": "edge-node-cf-node-igw",
+        "source": "node-cf",
+        "target": "node-igw",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 10000,
+          "stepNumber": 2
+        }
+      },
+      {
+        "id": "edge-node-igw-node-alb",
+        "source": "node-igw",
+        "target": "node-alb",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTP",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 10000,
+          "stepNumber": 3
+        }
+      },
+      {
+        "id": "edge-node-alb-node-ec2-a",
+        "source": "node-alb",
+        "target": "node-ec2-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTP",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 10000,
+          "stepNumber": 4
+        }
+      },
+      {
+        "id": "edge-node-ec2-a-node-rds-a",
+        "source": "node-ec2-a",
+        "target": "node-rds-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "SQL",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 5000,
+          "stepNumber": 5
+        }
+      },
+      {
+        "id": "edge-node-alb-node-ec2-b",
+        "source": "node-alb",
+        "target": "node-ec2-b",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTP",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 10000,
+          "stepNumber": 4
+        }
+      },
+      {
+        "id": "edge-node-ec2-b-node-rds-a",
+        "source": "node-ec2-b",
+        "target": "node-rds-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "SQL",
+          "interactionType": "synchronous",
+          "isCriticalDependency": true,
+          "timeoutMs": 5000,
+          "stepNumber": 5
+        }
+      },
+      {
+        "id": "edge-node-rds-a-node-rds-b",
+        "source": "node-rds-a",
+        "target": "node-rds-b",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Replication",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000
+        }
+      },
+      {
+        "id": "edge-node-ec2-a-node-nat-a",
+        "source": "node-ec2-a",
+        "target": "node-nat-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "async"
+        }
+      },
+      {
+        "id": "edge-node-ec2-b-node-nat-b",
+        "source": "node-ec2-b",
+        "target": "node-nat-b",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "async"
+        }
+      },
+      {
+        "id": "edge-node-nat-a-node-igw",
+        "source": "node-nat-a",
+        "target": "node-igw",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "async"
+        }
+      },
+      {
+        "id": "edge-node-nat-b-node-igw",
+        "source": "node-nat-b",
+        "target": "node-igw",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "async"
+        }
+      },
+      {
+        "id": "edge-node-ec2-a-node-secrets",
+        "source": "node-ec2-a",
+        "target": "node-secrets",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000
+        }
+      },
+      {
+        "id": "edge-node-ec2-b-node-secrets",
+        "source": "node-ec2-b",
+        "target": "node-secrets",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 3000
+        }
+      },
+      {
+        "id": "edge-node-user-node-s3-photos",
+        "source": "node-user",
+        "target": "node-s3-photos",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Object access",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 10000,
+          "relationship": "dependency"
+        }
+      },
+      {
+        "id": "edge-node-ec2-a-node-s3ep",
+        "source": "node-ec2-a",
+        "target": "node-s3ep",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Object access",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-ec2-b-node-s3ep",
+        "source": "node-ec2-b",
+        "target": "node-s3ep",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Object access",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-s3ep-node-s3-photos",
+        "source": "node-s3ep",
+        "target": "node-s3-photos",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Object access",
+          "interactionType": "synchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-ec2-a-node-sqs-events",
+        "source": "node-ec2-a",
+        "target": "node-sqs-events",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "async"
+        }
+      },
+      {
+        "id": "edge-node-sqs-events-node-lambda",
+        "source": "node-sqs-events",
+        "target": "node-lambda",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-lambda-node-ses",
+        "source": "node-lambda",
+        "target": "node-ses",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-ses-node-inbox",
+        "source": "node-ses",
+        "target": "node-inbox",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-sqs-events-node-sqs-events-dlq",
+        "source": "node-sqs-events",
+        "target": "node-sqs-events-dlq",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-scheduler-node-sqs-jobs",
+        "source": "node-scheduler",
+        "target": "node-sqs-jobs",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-sqs-jobs-node-ec2-a",
+        "source": "node-sqs-jobs",
+        "target": "node-ec2-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-sqs-jobs-node-ec2-b",
+        "source": "node-sqs-jobs",
+        "target": "node-ec2-b",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-sqs-jobs-node-sqs-jobs-dlq",
+        "source": "node-sqs-jobs",
+        "target": "node-sqs-jobs-dlq",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Message",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-ec2-a-node-cw",
+        "source": "node-ec2-a",
+        "target": "node-cw",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "async"
+        }
+      },
+      {
+        "id": "edge-node-cw-node-sns",
+        "source": "node-cw",
+        "target": "node-sns",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "event",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-node-budgets-node-sns",
+        "source": "node-budgets",
+        "target": "node-sns",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "event",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000
+        }
+      },
+      {
+        "id": "edge-wf-dev-wf-repo",
+        "source": "wf-dev",
+        "target": "wf-repo",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-repo-wf-actions",
+        "source": "wf-repo",
+        "target": "wf-actions",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-actions-wf-test",
+        "source": "wf-actions",
+        "target": "wf-test",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-test-wf-pg",
+        "source": "wf-test",
+        "target": "wf-pg",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-test-wf-build",
+        "source": "wf-test",
+        "target": "wf-build",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-build-wf-oidc",
+        "source": "wf-build",
+        "target": "wf-oidc",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-build-wf-artifacts",
+        "source": "wf-build",
+        "target": "wf-artifacts",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-artifacts-wf-eb",
+        "source": "wf-artifacts",
+        "target": "wf-eb",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-build-wf-eb",
+        "source": "wf-build",
+        "target": "wf-eb",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-eb-wf-cfn",
+        "source": "wf-eb",
+        "target": "wf-cfn",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-eb-node-asg",
+        "source": "wf-eb",
+        "target": "node-asg",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-node-alb-wf-health",
+        "source": "node-alb",
+        "target": "wf-health",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-health-wf-eb",
+        "source": "wf-health",
+        "target": "wf-eb",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-eb-wf-smoke",
+        "source": "wf-eb",
+        "target": "wf-smoke",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-actions-wf-trail",
+        "source": "wf-actions",
+        "target": "wf-trail",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-eb-wf-trail",
+        "source": "wf-eb",
+        "target": "wf-trail",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-ops-wf-tfstate",
+        "source": "wf-ops",
+        "target": "wf-tfstate",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-wf-ops-wf-oidc",
+        "source": "wf-ops",
+        "target": "wf-oidc",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "Event",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 1000,
+          "relationship": "manages"
+        }
+      },
+      {
+        "id": "edge-node-asg-node-ec2-a",
+        "source": "node-asg",
+        "target": "node-ec2-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "manages",
+          "referenceAnnotation": true
+        }
+      },
+      {
+        "id": "edge-node-asg-node-ec2-b",
+        "source": "node-asg",
+        "target": "node-ec2-b",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "manages",
+          "referenceAnnotation": true
+        }
+      },
+      {
+        "id": "edge-node-ssm-node-ec2-a",
+        "source": "node-ssm",
+        "target": "node-ec2-a",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "manages",
+          "referenceAnnotation": true
+        }
+      },
+      {
+        "id": "edge-node-ssm-node-ec2-b",
+        "source": "node-ssm",
+        "target": "node-ec2-b",
+        "type": "custom",
+        "markerEnd": {
+          "type": "arrowclosed",
+          "color": "#94A3B8"
+        },
+        "data": {
+          "protocol": "HTTPS",
+          "interactionType": "asynchronous",
+          "isCriticalDependency": false,
+          "timeoutMs": 2000,
+          "relationship": "manages",
+          "referenceAnnotation": true
+        }
+      }
+    ],
+    "scenario": {
+      "id": "default-scenario",
+      "name": "Borrower requests an item",
+      "method": "POST",
+      "path": "/api/loans",
+      "startNodeId": "node-user",
+      "trafficLevel": "normal"
+    },
+    "simulationResult": null,
+    "activeFailures": [],
+    "activeLabReference": null,
+    "activeChallengeId": null,
+    "challengeResult": null,
+    "appMode": "design",
+    "selectedNodeId": null,
+    "selectedEdgeId": null,
+    "activeStepIndex": null,
+    "playbackSpeed": 1,
+    "highlightTaskFlow": true,
+    "showNaclSideColumn": false,
+    "viewport": {
+      "x": 20,
+      "y": 10,
+      "zoom": 0.42
+    }
+  }
+}

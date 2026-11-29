@@ -99,7 +99,7 @@ infra/
 - **Least-privilege IAM:** instance role limited to `items/*` in the photos bucket,
   its two queues, its two secrets, and `ses:SendEmail` only *from* the sender
   address. Lambda can only consume its queue and send from the sender address. The
-  GitHub role is trusted only for `repo:TandinZangmo456/DSO303_Finals:ref:refs/heads/main`.
+  GitHub role is trusted only for this repo's `main` branch: `repo:TandinZangmo456@141105423/DSO303_Finals@1475957380:ref:refs/heads/main` (the repo uses GitHub's immutable OIDC subjects, which include the owner and repo IDs, so a re-created repo with the same name would not match).
 - **Encryption:** RDS storage encrypted + `rds.force_ssl=1`; S3 SSE + TLS-only bucket
   policies; SQS SSE; IMDSv2 required on instances.
 

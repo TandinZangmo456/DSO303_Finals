@@ -91,9 +91,11 @@ module "monitoring" {
 module "cicd" {
   source = "../../modules/cicd"
 
-  name                = local.name
-  github_repository   = var.github_repository
-  github_branch       = var.github_branch
-  eb_application_name = module.compute.eb_application_name
-  eb_environment_name = module.compute.eb_environment_name
+  name              = local.name
+  github_repository = var.github_repository
+  github_branch     = var.github_branch
+  # Repo uses GitHub's immutable OIDC subjects (owner/repo numeric IDs, not secret).
+  github_subject_prefix = "repo:TandinZangmo456@141105423/DSO303_Finals@1475957380"
+  eb_application_name   = module.compute.eb_application_name
+  eb_environment_name   = module.compute.eb_environment_name
 }

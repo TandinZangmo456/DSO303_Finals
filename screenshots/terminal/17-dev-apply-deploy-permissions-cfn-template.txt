@@ -1,0 +1,39 @@
+module.database.ephemeral.random_password.master: Opening...
+module.compute.ephemeral.random_password.jwt: Opening...
+module.compute.ephemeral.random_password.jwt: Opening complete after 0s
+module.database.ephemeral.random_password.master: Opening complete after 0s
+module.compute.ephemeral.random_password.jwt: Closing...
+module.compute.ephemeral.random_password.jwt: Closing complete after 1s
+module.cicd.aws_iam_role_policy.deploy: Modifying... [id=borrowbox-dev-github-deploy:deploy-elastic-beanstalk]
+module.cicd.aws_iam_role_policy.deploy: Modifications complete after 2s [id=borrowbox-dev-github-deploy:deploy-elastic-beanstalk]
+module.database.ephemeral.random_password.master: Closing...
+module.database.ephemeral.random_password.master: Closing complete after 0s
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+app_secret_arn = "arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4"
+app_url = "https://dtdpuf3qy8asm.cloudfront.net"
+artifacts_bucket = "borrowbox-dev-artifacts-589045388436-eu-north-1"
+cloudfront_distribution_id = "E1ZNYS4BC9V1JC"
+dashboard_name = "borrowbox-dev-overview"
+db_secret_arn = "arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1"
+eb_application_name = "borrowbox-dev"
+eb_cname = "borrowbox-dev-589045.eu-north-1.elasticbeanstalk.com"
+eb_environment_name = "borrowbox-dev"
+events_queue_url = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo"
+github_deploy_role_arn = "arn:aws:iam::589045388436:role/borrowbox-dev-github-deploy"
+jobs_queue_url = "https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs"
+lambda_function_name = "borrowbox-dev-notify"
+nat_public_ip = "13.49.15.96"
+photos_bucket = "borrowbox-dev-photos-589045388436-eu-north-1"
+rds_endpoint = "borrowbox-dev-postgres.cr8komoiwozs.eu-north-1.rds.amazonaws.com"
+schedule_name = "borrowbox-dev-loan-jobs"
+ses_identities_to_verify = tolist([
+  "02230289.cst@rub.edu.bt",
+  "02230310.cst@rub.edu.bt",
+])
+sns_topic_arn = "arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts"
+vpc_id = "vpc-0445c76e6f554afd1"

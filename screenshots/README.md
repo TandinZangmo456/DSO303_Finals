@@ -28,7 +28,7 @@ name only.
 | 17 | `17-ses-identities-both-verified.png` | SES sender 02230289 and recipient 02230310 both **Verified** (sandbox) | SES |
 | 18 | `18-eventbridge-scheduler-rate-15min-enabled.png` | Schedule `borrowbox-dev-loan-jobs`, rate(15 minutes), Asia/Thimphu, Enabled | EventBridge Scheduler |
 | 19 | `19-iam-github-oidc-identity-provider.png` | OIDC identity provider `token.actions.githubusercontent.com` | CI/CD without keys |
-| 20 | `20-iam-deploy-role-trust-policy-repo-main-only.png` | Deploy role trust: `aud = sts.amazonaws.com`, `sub = repo:TandinZangmo456/DSO303_Finals:ref:refs/heads/main` | OIDC least privilege |
+| 20 | `20-iam-deploy-role-trust-policy-repo-main-only.png` | Deploy role trust: `aud = sts.amazonaws.com`, `sub = repo:TandinZangmo456@141105423/DSO303_Finals@1475957380:ref:refs/heads/main` (GitHub immutable subject with owner/repo IDs) | OIDC least privilege |
 | 21 | `21-eb-environment-health-ok-node22-al2023.png` | Elastic Beanstalk `borrowbox-dev`: Health Ok, Node.js 22 on Amazon Linux 2023, running our deployed version | EB |
 | 22 | `22-eb-enhanced-health-2-instances-ok.png` | Enhanced health: 2 instances Ok (one per AZ, t3.micro, private subnets) | Load-balanced, autoscaled |
 | 23 | `23-cloudfront-distribution-https-default-cert.png` | CloudFront `borrowbox-dev-cdn` (HTTPS on `*.cloudfront.net`, HTTP/3) | HTTPS edge |
@@ -38,6 +38,10 @@ name only.
 | 27 | `27-lambda-log-email-sent-loanrequested-correlation-id.png` | Lambda log `email sent` for `LoanRequested` ("New borrow request: Football boot") with the API's correlation id | **End-to-end: request → SQS → Lambda → SES** |
 | 28 | `28-app-login-via-cloudfront-https.png` | Live app served through CloudFront | Working deployed app |
 | 29 | `29-sns-alerts-subscription-confirmed.png` | SNS topic `borrowbox-dev-alerts`, email subscription **Confirmed** | Alarms → SNS |
+| 30 | `30-github-actions-run-success-test-deploy.png` | GitHub Actions run #4 **Success**: test (103 tests pass) → deploy | CI/CD |
+| 31 | `31-github-actions-deploy-steps-oidc-rolling-smoke-test.png` | Deploy steps: build bundle, **OIDC credentials (no keys)**, upload + app version, rolling deploy, smoke test via CloudFront | CI/CD, OIDC |
+| 32 | `32-eb-health-ok-running-ci-version.png` | EB Health Ok, running version `ca448a007117-4-1` (built and deployed by GitHub Actions) | Automated deploy |
+| 33 | `33-ssm-session-admin-created-password-hidden.png` | First admin created through **SSM Session Manager** (no SSH key, no open port): password typed with `read -s`, never shown or stored except as an Argon2 hash; session then terminated | Secure admin bootstrap |
 
 ## Terminal outputs (`terminal/`)
 
@@ -50,4 +54,6 @@ name only.
 | `08-dev-plan-retry2.txt`, `09-dev-apply-final.txt` | Final plan/apply: `Apply complete! Resources: 16 added` |
 | `10-e2e-borrow-request-trace.txt` | One borrow request traced by correlation id: API `POST /api/loans` → Lambda `email sent` ~3 s later (emails redacted) |
 | `11-security-checks.txt` | CloudFront 200 + HSTS; HTTP→HTTPS 301; direct ALB blocked; unsigned S3 403; RDS not reachable |
+| `12`–`17` (`dev-plan/apply-oidc-subject`, `-deploy-permissions`, `-cfn-template`) | CI/CD fixes: OIDC subject format, deploy-role permissions found from failed runs + CloudTrail (each 1 in-place change) |
+| `18-eb-rolling-deploy-from-github-actions.txt` | EB event timeline of the GitHub Actions rolling deploy (additional batch launched, 2 batches, excess instance removed) |
 | `07-terraform-outputs.txt` | `terraform output` (URLs, names; secret ARNs omitted) |

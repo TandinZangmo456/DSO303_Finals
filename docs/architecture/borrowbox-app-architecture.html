@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BorrowBox Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=block" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  :root { --bg: #ffffff; --ink: #1e1e1e; --muted: #868e96; }
+  html, body { margin: 0; background: var(--bg); }
+  body { overflow: auto; }
+  svg text { white-space: pre; }
+  svg { display: block; font-family: "Architects Daughter", "Comic Sans MS", cursive; }
+</style>
+</head>
+<body>
+<svg id="d" width="1910" height="1060" viewBox="0 0 1910 1060" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// BorrowBox application architecture (local / app level, no cloud).
+// Hand-drawn look: rough.js shapes + a handwriting font, styled after an Excalidraw diagram.
+const W = 1910, H = 1060;
+const svg = document.getElementById("d");
+const rc = rough.svg(svg);
+const NS = "http://www.w3.org/2000/svg";
+let seed = 11;
+
+const C = {
+  ink: "#1e1e1e", muted: "#868e96",
+  orange: "#e8590c", orangeFill: "#fff4e6",
+  green: "#2f9e44",
+  blue: "#4263eb", entity: "#a5d8ff", entityStroke: "#1971c2",
+  violet: "#9c36b5", violetFill: "#f8f0fc",
+};
+
+function add(node) { svg.appendChild(node); return node; }
+function box(x, y, w, h, o = {}) {
+  return add(rc.rectangle(x, y, w, h, {
+    seed: seed++, roughness: o.roughness ?? 1.1, bowing: 0.6,
+    stroke: o.stroke ?? C.ink, strokeWidth: o.sw ?? 1.6,
+    fill: o.fill, fillStyle: "solid",
+    strokeLineDash: o.dash ? [8, 7] : undefined,
+  }));
+}
+function text(x, y, s, o = {}) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y);
+  t.setAttribute("font-size", o.size ?? 15);
+  t.setAttribute("fill", o.color ?? C.ink);
+  t.setAttribute("text-anchor", o.anchor ?? "start");
+  if (o.weight) t.setAttribute("font-weight", o.weight);
+  t.textContent = s;
+  return add(t);
+}
+function lines(x, y, arr, o = {}) {
+  arr.forEach((s, i) => text(x, y + i * (o.step ?? 25), s, o));
+}
+// Polyline with an open arrowhead at the end.
+function arrow(pts, o = {}) {
+  const stroke = o.stroke ?? C.ink;
+  add(rc.linearPath(pts, { seed: seed++, roughness: 0.9, stroke, strokeWidth: o.sw ?? 1.6 }));
+  const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
+  const a = Math.atan2(y2 - y1, x2 - x1), L = 11, s = 0.45;
+  for (const d of [a + Math.PI - s, a + Math.PI + s]) {
+    add(rc.line(x2, y2, x2 + L * Math.cos(d), y2 + L * Math.sin(d),
+      { seed: seed++, roughness: 0.6, stroke, strokeWidth: o.sw ?? 1.6 }));
+  }
+}
+function entity(x, y, w, label, o = {}) {
+  const h = o.h ?? 44;
+  box(x, y, w, h, { stroke: o.dash ? C.muted : C.entityStroke, fill: o.dash ? undefined : C.entity, dash: o.dash, sw: 1.5 });
+  const ls = Array.isArray(label) ? label : [label];
+  const fs = o.size ?? 15, top = y + h / 2 - ((ls.length - 1) * (fs + 3)) / 2 + fs * 0.35;
+  ls.forEach((s, i) => text(x + w / 2, top + i * (fs + 3), s, { anchor: "middle", size: fs, color: o.dash ? "#495057" : C.ink }));
+}
+
+// Logos: Simple Icons (CC0), 24x24 paths, coloured with the brand colour.
+const logoQueue = [];
+function logo(slug, color, cx, cy, size = 34) { logoQueue.push({ slug, color, cx, cy, size }); }
+async function drawLogos() {
+  await Promise.all(logoQueue.map(async (l) => {
+    try {
+      const r = await fetch(`https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/${l.slug}.svg`);
+      if (!r.ok) throw new Error(r.status);
+      const d = (await r.text()).match(/ d="([^"]+)"/)[1];
+      const p = document.createElementNS(NS, "path");
+      const k = l.size / 24;
+      p.setAttribute("d", d); p.setAttribute("fill", l.color);
+      p.setAttribute("transform", `translate(${l.cx - l.size / 2} ${l.cy - l.size / 2}) scale(${k})`);
+      add(p);
+    } catch (e) { console.warn("logo failed", l.slug, e.message); }
+  }));
+  document.body.dataset.ready = "1";
+}
+
+// ---------------------------------------------------------------- frame + title
+box(8, 8, W - 16, H - 16, { stroke: "#ced4da", sw: 1.2, roughness: 0.4 });
+text(40, 60, "BorrowBox — application architecture", { size: 36 });
+text(40, 94, "Campus item lending (list · borrow · hand over · return) · TypeScript end to end · npm workspaces", { size: 18, color: "#495057" });
+
+// Columns
+const CX = 30, CW = 430, SX = 540, SW = 450, DX = 1040, DW = 470, WX = 1560, WW = 320;
+const TOP = 118, BOT = 960;
+
+// ---------------------------------------------------------------- client
+box(CX, TOP, CW, BOT - TOP, { stroke: C.ink, sw: 2 });
+logo("react", "#61DAFB", CX + 30, 145, 24);
+text(CX + 52, 152, "Client · @borrowbox/web", { size: 19 });
+[["react", "#61DAFB", ["React 19"]], ["vite", "#646CFF", ["Vite"]], ["typescript", "#3178C6", ["TypeScript"]],
+ ["reactrouter", "#CA4245", ["React", "Router"]], ["reactquery", "#FF4154", ["TanStack", "Query"]]]
+  .forEach(([slug, col, label], i) => {
+    const cx = CX + 55 + i * 82;
+    logo(slug, col, cx, 192, 38);
+    label.forEach((s, j) => text(cx, 232 + j * 16, s, { anchor: "middle", size: 13 }));
+  });
+
+box(CX + 20, 270, CW - 40, 330, { stroke: C.orange, fill: C.orangeFill, sw: 1.8 });
+text(CX + 40, 302, "Screens", { size: 19, color: C.orange });
+lines(CX + 40, 335, [
+  "• Login · Sign up · Verify email",
+  "• Forgot / reset password",
+  "• Browse + search · Item detail",
+  "• List an item (photos) · My listings",
+  "• Loans: request → approve →",
+  "    hand over → return → review",
+  "• Loan detail · Disputes · Profile",
+  "• Telegram link · Public user profile",
+  "• Admin: users · listings · catalog",
+  "    disputes · audit log",
+]);
+
+box(CX + 20, 625, CW - 40, 310, { stroke: C.orange, fill: C.orangeFill, sw: 1.8 });
+text(CX + 40, 657, "App services", { size: 19, color: C.orange });
+lines(CX + 40, 690, [
+  "• AuthContext: session restored",
+  "    from the refresh cookie on load",
+  "• Access token in memory only",
+  "    (never localStorage)",
+  "• fetch client: 401 → single-flight",
+  "    refresh → retry the request",
+  "• RequireAuth · RequireGuest ·",
+  "    RequireAdmin route guards",
+  "• TanStack Query hooks (cache)",
+  "• VITE_API_URL config",
+], { step: 24 });
+
+// client -> server
+arrow([[CX + CW - 20, 780], [SX - 20, 780], [SX - 20, 172], [SX + 8, 172]]);
+lines(CX + CW + 8, 430, ["HTTPS", "JSON", "/api/*", "", "httpOnly", "refresh", "cookie"], { size: 13, step: 18, color: "#495057" });
+
+// ---------------------------------------------------------------- server
+box(SX, TOP, SW, BOT - TOP, { stroke: C.green, sw: 2 });
+logo("nodedotjs", "#5FA04E", SX + 30, 145, 24);
+text(SX + 52, 152, "Server · @borrowbox/api", { size: 19, color: C.green });
+
+const LX = SX + 45; // logo / arrow lane
+logo("express", "#000000", LX, 180, 32);
+text(LX + 40, 178, "Express 5 · helmet · CORS · pino logs");
+text(LX + 40, 199, "request id · rate limit · cookies", { size: 14, color: "#495057" });
+arrow([[LX, 200], [LX, 232]]);
+
+box(SX + 30, 234, SW - 60, 62, { stroke: C.orange, fill: C.orangeFill, sw: 1.6 });
+text(SX + SW / 2, 259, "Routes /api: auth · items · catalog", { anchor: "middle" });
+text(SX + SW / 2, 282, "search · loans · reviews · users · admin", { anchor: "middle" });
+arrow([[LX, 298], [LX, 322]]);
+
+logo("zod", "#3E67B1", LX, 342, 32);
+text(LX + 40, 348, "Zod request validation");
+arrow([[LX, 362], [LX, 390]]);
+
+logo("jsonwebtokens", "#000000", LX, 410, 32);
+text(LX + 40, 406, "JWT auth middleware (jose)");
+text(LX + 40, 427, "admin role check for /api/admin", { size: 14, color: "#495057" });
+arrow([[LX, 430], [LX, 458]]);
+
+box(SX + 30, 460, SW - 60, 62, { stroke: C.orange, fill: C.orangeFill, sw: 1.6 });
+text(SX + SW / 2, 485, "Controllers → Services", { anchor: "middle" });
+text(SX + SW / 2, 508, "loan state machine · argon2 · sharp", { anchor: "middle" });
+arrow([[LX, 524], [LX, 548]]);
+
+logo("prisma", "#2D3748", LX, 570, 32);
+text(LX + 40, 566, "Prisma ORM repositories");
+text(LX + 40, 587, "+ outbox event in the same transaction", { size: 14, color: "#495057" });
+
+box(SX + 30, 625, SW - 60, 150, { stroke: C.muted, dash: true, sw: 1.4 });
+text(SX + 50, 655, "Loan lifecycle", { size: 17, color: "#495057" });
+lines(SX + 50, 685, [
+  "REQUESTED → APPROVED → HANDED_OVER",
+  "   → RETURNED → COMPLETED",
+  "side exits: REJECTED · CANCELLED ·",
+  "   OVERDUE · DISPUTED",
+], { size: 14, step: 22 });
+
+lines(SX + 30, 815, [
+  "Modules: auth · items · loans · reviews",
+  "   search · users · admin",
+  "Adapters: storage (local disk | S3) ·",
+  "   email (SMTP | SES)",
+  "Tests: Vitest + supertest (103 tests)",
+], { size: 14, step: 24 });
+
+// server -> database
+arrow([[SX + SW, 570], [DX, 570]]);
+text(SX + SW + 25, 560, "SQL", { anchor: "middle", size: 13, color: "#495057" });
+
+// ---------------------------------------------------------------- database
+box(DX, TOP, DW, BOT - TOP, { stroke: C.blue, sw: 2 });
+logo("postgresql", "#4169E1", DX + 30, 145, 24);
+text(DX + 52, 152, "Database · PostgreSQL 17", { size: 19, color: C.blue });
+
+const ex = (o) => DX + o; // offsets inside the DB column
+entity(ex(15), 175, 130, ["Tokens", "refresh · auth"], { h: 50, size: 14 });
+entity(ex(165), 178, 135, "User");
+entity(ex(15), 245, 120, "Category", { h: 40 });
+entity(ex(15), 305, 120, "PickupLocation", { h: 40, size: 14 });
+entity(ex(165), 270, 135, "Item");
+entity(ex(330), 270, 120, "ItemPhoto");
+entity(ex(165), 365, 135, "Loan");
+entity(ex(10), 465, 140, "LoanStatusChange", { size: 14 });
+entity(ex(165), 465, 135, "Review");
+entity(ex(315), 465, 135, "Dispute");
+entity(ex(315), 545, 135, "DisputeNote");
+
+arrow([[ex(165), 200], [ex(147), 200]]);                       // User -> tokens
+arrow([[ex(232), 222], [ex(232), 268]]);                       // User -> Item (owner)
+arrow([[ex(135), 265], [ex(163), 285]]);                       // Category -> Item
+arrow([[ex(135), 325], [ex(163), 302]]);                       // PickupLocation -> Item
+arrow([[ex(300), 292], [ex(328), 292]]);                       // Item -> ItemPhoto
+arrow([[ex(232), 314], [ex(232), 363]]);                       // Item -> Loan
+arrow([[ex(300), 192], [ex(462), 192], [ex(462), 387], [ex(302), 387]]); // User -> Loan
+text(ex(385), 408, "borrower · lender", { anchor: "middle", size: 12, color: "#495057" });
+arrow([[ex(232), 409], [ex(232), 463]]);                       // Loan -> Review
+arrow([[ex(232), 435], [ex(80), 435], [ex(80), 463]]);         // Loan -> status history
+arrow([[ex(232), 435], [ex(382), 435], [ex(382), 463]]);       // Loan -> Dispute
+arrow([[ex(382), 509], [ex(382), 543]]);                       // Dispute -> notes
+
+lines(ex(15), 540, ["arrows = one-to-many", "Review: reviewer + reviewee → User", "ids: UUID · states as enums"], { size: 13, step: 19, color: "#495057" });
+
+text(ex(15), 622, "Supporting tables", { size: 14, color: "#495057" });
+entity(ex(15), 632, 130, "OutboxEvent", { dash: true, h: 40, size: 14 });
+entity(ex(160), 632, 135, "AdminAuditLog", { dash: true, h: 40, size: 14 });
+entity(ex(310), 632, 140, "RateLimitBucket", { dash: true, h: 40, size: 14 });
+
+box(ex(15), 700, 440, 240, { stroke: C.blue, dash: true, sw: 1.4 });
+text(ex(35), 728, "Database borrowbox_notify", { size: 16, color: C.blue });
+text(ex(35), 748, "owned only by the notifier", { size: 13, color: "#495057" });
+[["TelegramLink", "UsedLinkToken", "ProcessedEvent"], ["Notification", "DeadLetter", "WorkerState"]]
+  .forEach((row, r) => row.forEach((n, i) => entity(ex(30 + i * 140), 765 + r * 55, 130, n, { h: 40, size: 14 })));
+lines(ex(35), 895, ["user ids only, no foreign keys to the", "main DB · both run on one Postgres"], { size: 13, step: 19, color: "#495057" });
+
+// ---------------------------------------------------------------- workers
+box(WX, TOP, WW, BOT - TOP, { stroke: C.violet, sw: 2 });
+text(WX + 20, 152, "Workers · background", { size: 19, color: C.violet });
+
+box(WX + 15, 170, WW - 30, 245, { stroke: C.violet, fill: C.violetFill, sw: 1.6 });
+text(WX + 32, 200, "Scheduler", { size: 18, color: C.violet });
+text(WX + 32, 220, "apps/api · scheduler.ts", { size: 13, color: "#495057" });
+lines(WX + 32, 250, [
+  "every SCHEDULER_INTERVAL:",
+  "• due-soon reminders",
+  "• mark overdue loans",
+  "• expire stale requests",
+  "• housekeeping: old tokens,",
+  "    rate-limit buckets",
+  "→ events into the outbox",
+], { size: 14, step: 22 });
+arrow([[WX + 15, 300], [DX + DW + 2, 300]]);
+text(DX + DW + 25, 290, "SQL", { anchor: "middle", size: 12, color: "#495057" });
+
+box(WX + 15, 440, WW - 30, 330, { stroke: C.violet, fill: C.violetFill, sw: 1.6 });
+logo("telegram", "#26A5E4", WX + 44, 466, 26);
+text(WX + 66, 473, "Notifier", { size: 18, color: C.violet });
+text(WX + 32, 495, "@borrowbox/notifier", { size: 13, color: "#495057" });
+lines(WX + 32, 527, [
+  "• Outbox consumer",
+  "    (FOR UPDATE SKIP LOCKED)",
+  "• Event handler, idempotent",
+  "    (ProcessedEvent)",
+  "• Telegram sender: retry +",
+  "    backoff → DeadLetter",
+  "• Bot: /start link code,",
+  "    getUpdates long-poll",
+  "• Express: internal link API",
+], { size: 14, step: 24 });
+arrow([[DX + 450, 652], [DX + DW + 25, 652], [DX + DW + 25, 520], [WX + 13, 520]]);
+text(DX + DW + 25, 680, "poll", { anchor: "middle", size: 12, color: "#495057" });
+
+arrow([[WX + WW / 2, 772], [WX + WW / 2, 798]]);
+box(WX + 15, 800, WW - 30, 135, { stroke: C.muted, dash: true, sw: 1.4 });
+text(WX + 32, 828, "External / local services", { size: 16, color: "#495057" });
+lines(WX + 32, 856, [
+  "• Telegram Bot API",
+  "• Mailpit: dev SMTP inbox :8025",
+  "• Photos: local disk | S3",
+], { size: 14, step: 24 });
+
+// server -> mail (SMTP), routed under the columns
+arrow([[SX + 380, BOT], [SX + 380, 992], [WX + 250, 992], [WX + 250, 937]]);
+text((SX + WX) / 2 + 100, 1014, "SMTP: verification + password-reset emails", { anchor: "middle", size: 13, color: "#495057" });
+
+text(40, 1040, "Logos: Simple Icons (CC0); trademarks belong to their owners.", { size: 12, color: "#adb5bd" });
+
+drawLogos();
+</script>
+</body>
+</html>

@@ -18,6 +18,9 @@ locals {
   issuer     = "token.actions.githubusercontent.com"
   # EB stores bundles/templates in this account-wide bucket.
   eb_bucket_arn = "arn:aws:s3:::elasticbeanstalk-${local.region}-${local.account_id}"
+  # Exactly one trusted subject: this repo's deploy branch (IDs pin the identity
+  # even if the repo is deleted and a new one is created with the same name).
+  oidc_subject = "${coalesce(var.github_subject_prefix, "repo:${var.github_repository}")}:ref:refs/heads/${var.github_branch}"
 }
 
 resource "aws_iam_openid_connect_provider" "github" {
@@ -54,7 +57,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringEquals"
       variable = "${local.issuer}:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"]
+      values   = [local.oidc_subject]
     }
   }
 }
@@ -178,14 +181,45 @@ data "aws_iam_policy_document" "deploy" {
       "elasticbeanstalk:DescribeEnvironmentResources",
       "elasticbeanstalk:DescribeEvents",
       "elasticbeanstalk:DescribeInstancesHealth",
+      "elasticbeanstalk:DescribeConfigurationSettings",
+      "elasticbeanstalk:ListTagsForResource",
     ]
     resources = ["*"] # Describe* calls don't support resource-level permissions
   }
 
+  # EB's own account bucket (elasticbeanstalk-<region>-<account>): during a
+  # deployment EB copies the bundle into it and deletes/rewrites its runtime
+  # metadata under resources/environments/<env-id>/ with the CALLER's credentials.
   statement {
-    sid       = "EbServiceBucket"
-    actions   = ["s3:CreateBucket", "s3:GetObject", "s3:PutObject", "s3:ListBucket", "s3:GetBucketLocation", "s3:GetBucketPolicy", "s3:GetObjectAcl", "s3:PutObjectAcl"]
+    sid = "EbServiceBucket"
+    actions = [
+      "s3:CreateBucket", "s3:ListBucket", "s3:GetBucketLocation", "s3:GetBucketPolicy", "s3:PutBucketPolicy",
+      "s3:GetObject", "s3:GetObjectAcl", "s3:PutObject", "s3:PutObjectAcl", "s3:DeleteObject", "s3:GetObjectVersion",
+    ]
     resources = [local.eb_bucket_arn, "${local.eb_bucket_arn}/*"]
+  }
+
+  # UpdateEnvironment makes EB call cloudformation:UpdateStack with a template
+  # stored in an AWS-owned bucket (elasticbeanstalk-env-resources-<region> /
+  # platform assets). CloudFormation fetches it with the CALLER's credentials,
+  # otherwise "S3 error: Access Denied". Read-only.
+  statement {
+    sid       = "ReadEbTemplatesAndPlatformAssets"
+    actions   = ["s3:GetObject", "s3:GetObjectVersion", "s3:ListBucket", "s3:GetBucketLocation"]
+    resources = ["arn:aws:s3:::elasticbeanstalk-*", "arn:aws:s3:::elasticbeanstalk-*/*"]
+  }
+
+  # EB (re)creates the environment's CloudWatch log groups on each deployment.
+  statement {
+    sid = "EbEnvironmentLogGroups"
+    actions = [
+      "logs:CreateLogGroup", "logs:PutRetentionPolicy", "logs:DeleteRetentionPolicy",
+      "logs:TagResource", "logs:TagLogGroup", "logs:DescribeLogGroups",
+    ]
+    resources = [
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/elasticbeanstalk/${var.eb_environment_name}/*",
+      "arn:aws:logs:${local.region}:${local.account_id}:log-group:/aws/elasticbeanstalk/${var.eb_environment_name}/*:*",
+    ]
   }
 
   statement {
@@ -222,6 +256,10 @@ data "aws_iam_policy_document" "deploy" {
       "elasticloadbalancing:DeregisterTargets",
       "cloudwatch:DescribeAlarms",
       "cloudwatch:PutMetricAlarm",
+      "cloudwatch:DeleteAlarms",
+      "autoscaling:DetachInstances",
+      "autoscaling:AttachInstances",
+      "ec2:TerminateInstances",
       "logs:DescribeLogGroups",
     ]
     resources = ["*"]

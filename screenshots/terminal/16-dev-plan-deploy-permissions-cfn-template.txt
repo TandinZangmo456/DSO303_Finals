@@ -1,0 +1,278 @@
+module.messaging.data.archive_file.notify: Reading...
+module.database.ephemeral.random_password.master: Opening...
+module.compute.ephemeral.random_password.jwt: Opening...
+module.compute.random_password.origin_verify: Refreshing state... [id=none]
+module.messaging.data.archive_file.notify: Read complete after 0s [id=f424a39195344dfd3b43d70f1810646101d986dc]
+module.database.ephemeral.random_password.master: Opening complete after 0s
+module.compute.ephemeral.random_password.jwt: Opening complete after 0s
+module.network.data.aws_region.current: Reading...
+module.messaging.data.aws_iam_policy_document.lambda_assume: Reading...
+module.monitoring.data.aws_region.current: Reading...
+module.cicd.data.aws_region.current: Reading...
+module.compute.data.aws_cloudfront_cache_policy.disabled: Reading...
+module.network.data.aws_ec2_managed_prefix_list.cloudfront: Reading...
+module.compute.aws_secretsmanager_secret.app: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0445c76e6f554afd1]
+module.messaging.aws_sqs_queue.jobs_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs-dlq]
+module.monitoring.aws_budgets_budget.monthly: Refreshing state... [id=589045388436:borrowbox-dev-monthly]
+module.cicd.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.monitoring.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.network.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.messaging.data.aws_iam_policy_document.lambda_assume: Read complete after 0s [id=2690255455]
+module.messaging.aws_cloudwatch_log_group.notify: Refreshing state... [id=/aws/lambda/borrowbox-dev-notify]
+module.messaging.data.aws_caller_identity.current: Reading...
+module.compute.data.aws_iam_policy_document.ec2_assume: Reading...
+module.compute.data.aws_elastic_beanstalk_solution_stack.node: Reading...
+module.compute.data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+module.compute.data.aws_cloudfront_origin_request_policy.all_viewer_except_host: Reading...
+module.messaging.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.storage.data.aws_caller_identity.current: Reading...
+module.storage.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.database.aws_db_parameter_group.this: Refreshing state... [id=borrowbox-dev-pg17]
+module.compute.data.aws_elastic_beanstalk_solution_stack.node: Read complete after 1s [id=64bit Amazon Linux 2023 v6.12.4 running Node.js 22]
+module.messaging.aws_sqs_queue.events_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events-dlq.fifo]
+module.compute.data.aws_region.current: Reading...
+module.storage.data.aws_region.current: Reading...
+module.compute.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.storage.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.network.aws_eip.nat: Refreshing state... [id=eipalloc-0b4945cf787939ff0]
+module.network.data.aws_iam_policy_document.flow_assume: Reading...
+module.network.data.aws_iam_policy_document.flow_assume: Read complete after 0s [id=2717921857]
+module.cicd.data.aws_caller_identity.current: Reading...
+module.compute.data.aws_caller_identity.current: Reading...
+module.network.data.aws_ec2_managed_prefix_list.cloudfront: Read complete after 1s [id=pl-fab65393]
+module.cicd.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.compute.data.aws_cloudfront_cache_policy.optimized: Reading...
+module.database.aws_secretsmanager_secret.db: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1]
+module.monitoring.aws_sns_topic.alerts: Refreshing state... [id=arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts]
+module.compute.data.aws_caller_identity.current: Read complete after 0s [id=589045388436]
+module.messaging.data.aws_region.current: Reading...
+module.messaging.data.aws_region.current: Read complete after 0s [id=eu-north-1]
+module.compute.data.aws_iam_policy_document.eb_assume: Reading...
+module.compute.data.aws_iam_policy_document.eb_assume: Read complete after 0s [id=2186544254]
+module.messaging.aws_sesv2_email_identity.this["02230310.cst@rub.edu.bt"]: Refreshing state... [id=02230310.cst@rub.edu.bt]
+module.compute.data.aws_cloudfront_origin_request_policy.all_viewer_except_host: Read complete after 1s [id=b689b0a8-53d0-40ab-baf2-68738e2966ac]
+module.messaging.aws_sesv2_email_identity.this["02230289.cst@rub.edu.bt"]: Refreshing state... [id=02230289.cst@rub.edu.bt]
+module.compute.data.aws_cloudfront_cache_policy.disabled: Read complete after 1s [id=4135ea2d-6df8-44a3-9df3-4b5a84be39ad]
+module.network.aws_cloudwatch_log_group.flow[0]: Refreshing state... [id=/vpc/borrowbox-dev/flow-logs]
+module.cicd.aws_iam_openid_connect_provider.github[0]: Refreshing state... [id=arn:aws:iam::589045388436:oidc-provider/token.actions.githubusercontent.com]
+module.messaging.aws_iam_role.notify: Refreshing state... [id=borrowbox-dev-notify-role]
+module.compute.aws_iam_role.instance: Refreshing state... [id=borrowbox-dev-eb-instance-role]
+module.compute.data.aws_cloudfront_cache_policy.optimized: Read complete after 1s [id=658327ea-f89d-4fab-a63d-7e88639e58f6]
+module.messaging.aws_sqs_queue.jobs: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs]
+module.network.aws_iam_role.flow[0]: Refreshing state... [id=borrowbox-dev-vpc-flow-logs]
+module.storage.aws_s3_bucket.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.compute.aws_secretsmanager_secret_version.app: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/app-bBSZV4|terraform-kCawvw4RYYHQROUMy4g8ix6e0u]
+module.messaging.aws_sqs_queue.events: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events.fifo]
+module.compute.aws_iam_role.service: Refreshing state... [id=borrowbox-dev-eb-service-role]
+module.database.aws_secretsmanager_secret_version.db: Refreshing state... [id=arn:aws:secretsmanager:eu-north-1:589045388436:secret:borrowbox-dev/db-credentials-KzIEB1|terraform-E4khjFL02MIMla5mLgamwyrHGG]
+module.network.data.aws_iam_policy_document.flow_write[0]: Reading...
+module.network.data.aws_iam_policy_document.flow_write[0]: Read complete after 0s [id=3755829165]
+module.messaging.data.aws_iam_policy_document.scheduler_assume: Reading...
+module.messaging.data.aws_iam_policy_document.scheduler_assume: Read complete after 0s [id=1024141458]
+module.messaging.data.aws_iam_policy_document.scheduler: Reading...
+module.messaging.data.aws_iam_policy_document.scheduler: Read complete after 0s [id=2652296415]
+module.messaging.aws_sqs_queue_redrive_allow_policy.jobs_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-jobs-dlq]
+module.monitoring.aws_sns_topic_subscription.email: Refreshing state... [id=arn:aws:sns:eu-north-1:589045388436:borrowbox-dev-alerts:7f8d084c-6149-4069-9fa8-7a7c3681fe6d]
+module.cicd.aws_s3_bucket.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-022e10dfe2e333a06]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0d72509e00c5c86c6]
+module.network.aws_route_table.db: Refreshing state... [id=rtb-01260aaf66b37f6a6]
+module.network.aws_security_group.db: Refreshing state... [id=sg-0e92121d3442235a9]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-05607b530ac3b37de]
+module.network.aws_subnet.db[0]: Refreshing state... [id=subnet-0e6fee3b0fab59e4c]
+module.network.aws_subnet.db[1]: Refreshing state... [id=subnet-09d53a5389f6e06fd]
+module.network.aws_subnet.app[0]: Refreshing state... [id=subnet-04b8a0bc66e1b56ee]
+module.network.aws_subnet.app[1]: Refreshing state... [id=subnet-046e0030a9ec4390c]
+module.network.aws_security_group.app: Refreshing state... [id=sg-0ccddae8174c840da]
+module.network.aws_subnet.public[0]: Refreshing state... [id=subnet-02664bdeacb63977a]
+module.network.aws_subnet.public[1]: Refreshing state... [id=subnet-0b81dc870a83f4621]
+module.compute.ephemeral.random_password.jwt: Closing...
+module.messaging.aws_iam_role.scheduler: Refreshing state... [id=borrowbox-dev-scheduler-role]
+module.compute.ephemeral.random_password.jwt: Closing complete after 0s
+module.compute.aws_cloudfront_distribution.this: Refreshing state... [id=E1ZNYS4BC9V1JC]
+module.messaging.aws_sqs_queue_redrive_allow_policy.events_dlq: Refreshing state... [id=https://sqs.eu-north-1.amazonaws.com/589045388436/borrowbox-dev-events-dlq.fifo]
+module.messaging.data.aws_iam_policy_document.notify: Reading...
+module.messaging.data.aws_iam_policy_document.notify: Read complete after 0s [id=2284589026]
+module.network.aws_vpc_security_group_ingress_rule.alb_from_cloudfront: Refreshing state... [id=sgr-02fc23db24a5419b5]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-057c230b01ad2915d]
+module.network.aws_route_table_association.db[0]: Refreshing state... [id=rtbassoc-0e76962c9fa9e3276]
+module.network.aws_route_table_association.db[1]: Refreshing state... [id=rtbassoc-0488f4439d411bfe5]
+module.network.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-0000650440575fa2f]
+module.network.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-07c0a88dfaf4b2b82]
+module.network.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-073226226e16dbf3b]
+module.network.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-087b4b0b2cf7ba39d]
+module.network.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0d017d70fdf5873fa]
+module.network.aws_nat_gateway.this: Refreshing state... [id=nat-029eacd2073c0012e]
+module.cicd.data.aws_iam_policy_document.trust: Reading...
+module.cicd.data.aws_iam_policy_document.trust: Read complete after 0s [id=2432033895]
+module.messaging.aws_iam_role_policy.notify: Refreshing state... [id=borrowbox-dev-notify-role:notify-least-privilege]
+module.compute.aws_elastic_beanstalk_application.this: Refreshing state... [id=borrowbox-dev]
+module.compute.aws_iam_role_policy_attachment.service_updates: Refreshing state... [id=borrowbox-dev-eb-service-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkManagedUpdatesCustomerRolePolicy]
+module.compute.aws_iam_role_policy_attachment.service_health: Refreshing state... [id=borrowbox-dev-eb-service-role/arn:aws:iam::aws:policy/service-role/AWSElasticBeanstalkEnhancedHealth]
+module.compute.aws_iam_role_policy_attachment.instance_webtier: Refreshing state... [id=borrowbox-dev-eb-instance-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkWebTier]
+module.compute.aws_iam_role_policy_attachment.instance_ssm: Refreshing state... [id=borrowbox-dev-eb-instance-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+module.compute.aws_iam_instance_profile.instance: Refreshing state... [id=borrowbox-dev-eb-instance-profile]
+module.network.aws_flow_log.this[0]: Refreshing state... [id=fl-01386126ac44cdc93]
+module.network.aws_iam_role_policy.flow[0]: Refreshing state... [id=borrowbox-dev-vpc-flow-logs:write-flow-logs]
+module.network.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0b426e4b5a454e7d2]
+module.network.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-094a47db51ade4547]
+module.cicd.aws_iam_role.deploy: Refreshing state... [id=borrowbox-dev-github-deploy]
+module.database.aws_db_subnet_group.this: Refreshing state... [id=borrowbox-dev-db]
+module.network.aws_route_table.app: Refreshing state... [id=rtb-0cf9dd7315e4d7b37]
+module.messaging.aws_iam_role_policy.scheduler: Refreshing state... [id=borrowbox-dev-scheduler-role:send-job-ticks]
+module.messaging.aws_scheduler_schedule.jobs: Refreshing state... [id=default/borrowbox-dev-loan-jobs]
+module.messaging.aws_lambda_function.notify: Refreshing state... [id=borrowbox-dev-notify]
+module.network.aws_route_table_association.app[0]: Refreshing state... [id=rtbassoc-04a15689827e440d3]
+module.network.aws_vpc_endpoint.s3: Refreshing state... [id=vpce-062837866d253745c]
+module.network.aws_route_table_association.app[1]: Refreshing state... [id=rtbassoc-0dfbf9c6d07457cd7]
+module.database.aws_db_instance.this: Refreshing state... [id=db-NO7MPDFXHJE3P7VMDM5YFNN5TM]
+module.messaging.aws_lambda_event_source_mapping.notify: Refreshing state... [id=fea4abf3-7ff4-4bc8-8fb1-b1e894a1a1c2]
+module.storage.aws_s3_bucket_public_access_block.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.storage.aws_s3_bucket_ownership_controls.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.storage.data.aws_iam_policy_document.photos: Reading...
+module.compute.data.aws_iam_policy_document.app: Reading...
+module.storage.data.aws_iam_policy_document.photos: Read complete after 0s [id=1844568274]
+module.compute.data.aws_iam_policy_document.app: Read complete after 0s [id=986432751]
+module.compute.aws_iam_role_policy.app: Refreshing state... [id=borrowbox-dev-eb-instance-role:borrowbox-app]
+module.storage.aws_s3_bucket_lifecycle_configuration.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_ownership_controls.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_lifecycle_configuration.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.aws_s3_bucket_server_side_encryption_configuration.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.data.aws_iam_policy_document.artifacts_tls: Reading...
+module.cicd.data.aws_iam_policy_document.artifacts_tls: Read complete after 0s [id=3183711378]
+module.storage.aws_s3_bucket_policy.photos: Refreshing state... [id=borrowbox-dev-photos-589045388436-eu-north-1]
+module.compute.aws_elastic_beanstalk_environment.this: Refreshing state... [id=e-m3g9pnvpxj]
+module.cicd.aws_s3_bucket_policy.artifacts: Refreshing state... [id=borrowbox-dev-artifacts-589045388436-eu-north-1]
+module.cicd.data.aws_iam_policy_document.deploy: Reading...
+module.monitoring.data.aws_lb.eb: Reading...
+module.cicd.data.aws_iam_policy_document.deploy: Read complete after 0s [id=2383774690]
+module.cicd.aws_iam_role_policy.deploy: Refreshing state... [id=borrowbox-dev-github-deploy:deploy-elastic-beanstalk]
+module.monitoring.data.aws_lb.eb: Read complete after 2s [id=arn:aws:elasticloadbalancing:eu-north-1:589045388436:loadbalancer/app/awseb--AWSEB-SdRWpAfglRTw/8aed927248ed54a7]
+module.monitoring.aws_cloudwatch_metric_alarm.this["jobs-dlq-not-empty"]: Refreshing state... [id=borrowbox-dev-jobs-dlq-not-empty]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-connections-high"]: Refreshing state... [id=borrowbox-dev-rds-connections-high]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-storage-low"]: Refreshing state... [id=borrowbox-dev-rds-storage-low]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-cpu-high"]: Refreshing state... [id=borrowbox-dev-rds-cpu-high]
+module.monitoring.aws_cloudwatch_metric_alarm.this["eb-environment-degraded"]: Refreshing state... [id=borrowbox-dev-eb-environment-degraded]
+module.monitoring.aws_cloudwatch_metric_alarm.this["alb-5xx"]: Refreshing state... [id=borrowbox-dev-alb-5xx]
+module.monitoring.aws_cloudwatch_metric_alarm.this["app-latency"]: Refreshing state... [id=borrowbox-dev-app-latency]
+module.monitoring.aws_cloudwatch_metric_alarm.this["events-backlog-old"]: Refreshing state... [id=borrowbox-dev-events-backlog-old]
+module.monitoring.aws_cloudwatch_metric_alarm.this["app-5xx"]: Refreshing state... [id=borrowbox-dev-app-5xx]
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-throttles"]: Refreshing state... [id=borrowbox-dev-lambda-throttles]
+module.monitoring.aws_cloudwatch_metric_alarm.this["rds-memory-low"]: Refreshing state... [id=borrowbox-dev-rds-memory-low]
+module.monitoring.aws_cloudwatch_metric_alarm.this["events-dlq-not-empty"]: Refreshing state... [id=borrowbox-dev-events-dlq-not-empty]
+module.monitoring.aws_cloudwatch_metric_alarm.this["lambda-errors"]: Refreshing state... [id=borrowbox-dev-lambda-errors]
+module.monitoring.aws_cloudwatch_dashboard.this: Refreshing state... [id=borrowbox-dev-overview]
+module.database.ephemeral.random_password.master: Closing...
+module.database.ephemeral.random_password.master: Closing complete after 0s
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.cicd.aws_iam_role_policy.deploy will be updated in-place
+  ~ resource "aws_iam_role_policy" "deploy" {
+        id          = "borrowbox-dev-github-deploy:deploy-elastic-beanstalk"
+        name        = "deploy-elastic-beanstalk"
+      ~ policy      = jsonencode(
+          ~ {
+              ~ Statement = [
+                    # (2 unchanged elements hidden)
+                    {
+                        Action   = [
+                            "elasticbeanstalk:UpdateEnvironment",
+                            "elasticbeanstalk:CreateApplicationVersion",
+                        ]
+                        Effect   = "Allow"
+                        Resource = [
+                            "arn:aws:elasticbeanstalk:eu-north-1::solutionstack/*",
+                            "arn:aws:elasticbeanstalk:eu-north-1::platform/*",
+                            "arn:aws:elasticbeanstalk:eu-north-1:589045388436:environment/borrowbox-dev/borrowbox-dev",
+                            "arn:aws:elasticbeanstalk:eu-north-1:589045388436:applicationversion/borrowbox-dev/*",
+                            "arn:aws:elasticbeanstalk:eu-north-1:589045388436:application/borrowbox-dev",
+                        ]
+                        Sid      = "DeployToOurEnvironment"
+                    },
+                  ~ {
+                      ~ Action   = [
+                          + "elasticbeanstalk:ListTagsForResource",
+                            "elasticbeanstalk:DescribeInstancesHealth",
+                            # (3 unchanged elements hidden)
+                            "elasticbeanstalk:DescribeEnvironmentHealth",
+                          + "elasticbeanstalk:DescribeConfigurationSettings",
+                            "elasticbeanstalk:DescribeApplicationVersions",
+                        ]
+                        # (3 unchanged attributes hidden)
+                    },
+                    {
+                        Action   = [
+                            "s3:PutObjectAcl",
+                            "s3:PutObject",
+                            "s3:PutBucketPolicy",
+                            "s3:ListBucket",
+                            "s3:GetObjectVersion",
+                            "s3:GetObjectAcl",
+                            "s3:GetObject",
+                            "s3:GetBucketPolicy",
+                            "s3:GetBucketLocation",
+                            "s3:DeleteObject",
+                            "s3:CreateBucket",
+                        ]
+                        Effect   = "Allow"
+                        Resource = [
+                            "arn:aws:s3:::elasticbeanstalk-eu-north-1-589045388436/*",
+                            "arn:aws:s3:::elasticbeanstalk-eu-north-1-589045388436",
+                        ]
+                        Sid      = "EbServiceBucket"
+                    },
+                  + {
+                      + Action   = [
+                          + "s3:ListBucket",
+                          + "s3:GetObjectVersion",
+                          + "s3:GetObject",
+                          + "s3:GetBucketLocation",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:s3:::elasticbeanstalk-*/*",
+                          + "arn:aws:s3:::elasticbeanstalk-*",
+                        ]
+                      + Sid      = "ReadEbTemplatesAndPlatformAssets"
+                    },
+                    {
+                        Action   = [
+                            "logs:TagResource",
+                            "logs:TagLogGroup",
+                            "logs:PutRetentionPolicy",
+                            "logs:DescribeLogGroups",
+                            "logs:DeleteRetentionPolicy",
+                            "logs:CreateLogGroup",
+                        ]
+                        Effect   = "Allow"
+                        Resource = [
+                            "arn:aws:logs:eu-north-1:589045388436:log-group:/aws/elasticbeanstalk/borrowbox-dev/*:*",
+                            "arn:aws:logs:eu-north-1:589045388436:log-group:/aws/elasticbeanstalk/borrowbox-dev/*",
+                        ]
+                        Sid      = "EbEnvironmentLogGroups"
+                    },
+                    # (3 unchanged elements hidden)
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: dev.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "dev.tfplan"
+Releasing state lock. This may take a few moments...

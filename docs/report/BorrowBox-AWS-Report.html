@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BorrowBox on AWS: Project Report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm;
+          @bottom-center { content: "BorrowBox on AWS · DSO303 · page " counter(page); font: 8.5pt "DejaVu Sans", Arial, sans-serif; color: #777; } }
+  @page :first { @bottom-center { content: none; } }
+  :root { --ink:#1b2430; --muted:#5b6673; --accent:#0b5cad; --line:#d9dee5; --soft:#f3f6fa; --aws:#ff9900; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 10.2pt/1.5 "DejaVu Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); background:#fff; margin:0; }
+  h1,h2,h3,h4 { font-family: "DejaVu Sans", Arial, sans-serif; color: var(--ink); line-height:1.25; }
+  h2 { font-size: 16pt; border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin: 0 0 10px; page-break-before: always; break-before: page; }
+  h2.nobreak { page-break-before: auto; break-before: auto; }
+  h3 { font-size: 12.2pt; color: var(--accent); margin: 18px 0 6px; break-after: avoid; }
+  h4 { font-size: 10.6pt; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 0 0 8px; text-align: justify; }
+  ul, ol { margin: 0 0 8px 18px; padding: 0; } li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9pt; break-inside: auto; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: 700; }
+  tr { break-inside: avoid; }
+  code { font: 8.6pt "DejaVu Sans Mono", Consolas, monospace; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  pre { font: 7.9pt/1.4 "DejaVu Sans Mono", Consolas, monospace; background: #0f1720; color: #e6edf3; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; break-inside: avoid; margin: 4px 0 10px; }
+  figure { margin: 8px 0 14px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 108mm; border: 1px solid var(--line); border-radius: 4px; }
+  figure.tall img { max-height: 160mm; }
+  figure.wide img { max-height: none; }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 4px; text-align: center; }
+  .note { background: #fff7e6; border-left: 4px solid var(--aws); padding: 6px 10px; margin: 8px 0 12px; font-size: 9.4pt; break-inside: avoid; }
+  .ok { background: #ecf8ef; border-left: 4px solid #2e9d57; padding: 6px 10px; margin: 8px 0 12px; font-size: 9.4pt; break-inside: avoid; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 figure img { max-height: 78mm; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+  .kpi { border: 1px solid var(--line); border-radius: 6px; padding: 8px; text-align: center; background: var(--soft); }
+  .kpi b { display: block; font-size: 15pt; color: var(--accent); }
+  .kpi span { font-size: 8.4pt; color: var(--muted); }
+  .rubric { font-size: 8.4pt; color: var(--muted); font-weight: 400; }
+  /* cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { border-top: 10px solid var(--accent); padding-top: 26mm; }
+  .cover h1 { font-size: 30pt; margin: 0 0 6px; }
+  .cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 18mm; }
+  .cover table { width: 75%; font-size: 10.5pt; }
+  .cover td { border: none; border-bottom: 1px solid var(--line); padding: 6px 4px; }
+  .cover td:first-child { color: var(--muted); width: 38%; }
+  .cover .foot { font-size: 9pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+  .toc { columns: 1; font-size: 10pt; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc li { margin: 3px 0; }
+  .toc ul { list-style: none; margin-left: 0; }
+  .toc ul ul { margin-left: 16px; font-size: 9.4pt; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ COVER -->
+<section class="cover">
+  <div class="top">
+    <h1>BorrowBox on AWS</h1>
+    <div class="sub">A cloud-native peer-to-peer lending platform for one college<br>Project report: proposal, implementation, deployment</div>
+    <table>
+      <tr><td>Module</td><td>DSO303 Cloud-Native Final Project</td></tr>
+      <tr><td>Project</td><td>BorrowBox: borrow and lend items between verified students</td></tr>
+      <tr><td>Team members</td><td>______________________________</td></tr>
+      <tr><td>Submitted to</td><td>______________________________</td></tr>
+      <tr><td>AWS region</td><td>eu-north-1 (Stockholm), two Availability Zones</td></tr>
+      <tr><td>Live URL</td><td>https://dtdpuf3qy8asm.cloudfront.net</td></tr>
+      <tr><td>Source code</td><td>github.com/TandinZangmo456/DSO303_Finals</td></tr>
+      <tr><td>Date</td><td>November 2026</td></tr>
+    </table>
+  </div>
+  <div class="foot">All infrastructure is defined in Terraform and deployed by GitHub Actions through OIDC. Screenshots were taken from the live AWS account with an IAM user (never root). No secret values, passwords or access keys appear anywhere in this report.</div>
+</section>
+
+<!-- ================================================================ TOC -->
+<h2 class="nobreak" style="break-before: page; page-break-before: always;">Contents</h2>
+<div class="toc"><ul>
+  <li><a href="#s1">1. Executive summary</a></li>
+  <li><a href="#a">Part A: AWS project proposal</a>
+    <ul><li>A1 Project objectives and AWS services selection</li><li>A2 Feasibility on the AWS platform</li><li>A3 Expected AWS architecture and outcomes</li><li>A4 AWS implementation work plan</li></ul></li>
+  <li><a href="#b">Part B: AWS implementation and deployment</a>
+    <ul><li>B1 Architecture design</li><li>B2 Code quality and AWS SDK usage</li><li>B3 Functional requirements implementation</li><li>B4 AWS service integration</li><li>B5 Deployment and configuration (IaC, CI/CD)</li><li>B6 Security</li><li>B7 Monitoring and operations</li></ul></li>
+  <li><a href="#c">Part C: Verification, cost and reflection</a>
+    <ul><li>C1 Testing and verification</li><li>C2 Architecture validation in the Cloud Architecture Lab simulator</li><li>C3 Cost</li><li>C4 Problems met and how they were solved</li><li>C5 Limitations and future work</li><li>C6 Conclusion</li></ul></li>
+  <li><a href="#app">Appendix: evidence index</a></li>
+</ul></div>
+
+<h3>Rubric map</h3>
+<table>
+  <tr><th>Rubric item</th><th>Where in this report</th></tr>
+  <tr><td>A. Project objectives and AWS services selection</td><td>A1</td></tr>
+  <tr><td>A. Feasibility on AWS platform</td><td>A2</td></tr>
+  <tr><td>A. Expected AWS architecture and outcomes</td><td>A3</td></tr>
+  <tr><td>A. AWS implementation work plan</td><td>A4</td></tr>
+  <tr><td>B. Architecture design</td><td>B1, C2</td></tr>
+  <tr><td>B. Code quality and AWS SDK usage</td><td>B2</td></tr>
+  <tr><td>B. Functional requirements implementation</td><td>B3, C1</td></tr>
+  <tr><td>B. AWS service integration</td><td>B4</td></tr>
+  <tr><td>B. Deployment and configuration</td><td>B5, B6, B7</td></tr>
+  <tr><td>C. Technical documentation and architecture diagrams</td><td>Whole report; diagrams in A3, B1, B5</td></tr>
+</table>
+
+<!-- ================================================================ 1 -->
+<h2 id="s1">1. Executive summary</h2>
+<p><b>BorrowBox</b> is a web application for students of one college. Verified students list things they own, such as tents, calculators or books. Other students request to borrow an item for specific dates, and both sides confirm the handover and the return. After a loan, both parties rate each other, which builds a trust profile. Administrators moderate users and listings, manage categories and pickup spots, and resolve disputes.</p>
+<p>We built the application, a TypeScript monorepo with an Express API, a React front end and PostgreSQL. We then designed and deployed a production-style AWS platform for it, with the following properties:</p>
+<ul>
+  <li><b>Highly available.</b> Two Availability Zones, an Application Load Balancer, an Auto Scaling group of 2–4 instances on Elastic Beanstalk, and RDS PostgreSQL Multi-AZ.</li>
+  <li><b>Secure by default.</b> Three network tiers, with the database tier having no internet route. CloudFront is the only way in, and the app needs a secret origin header. Credentials live in Secrets Manager, IAM roles are least-privilege, and no access keys exist anywhere.</li>
+  <li><b>Event-driven.</b> A transactional outbox publishes domain events to SQS FIFO. A Lambda function renders them and sends email through SES. EventBridge Scheduler drives the time-based jobs.</li>
+  <li><b>Fully automated.</b> 101 AWS resources are defined in Terraform with remote, locked state. Every push to <code>main</code> is tested and then deployed with zero downtime by GitHub Actions, using short-lived OIDC credentials.</li>
+  <li><b>Observable.</b> CloudWatch logs, a dashboard and 13 alarms report to SNS email, and an AWS Budget alarm watches spend.</li>
+</ul>
+<div class="kpis">
+  <div class="kpi"><b>101</b><span>AWS resources in Terraform</span></div>
+  <div class="kpi"><b>14</b><span>AWS services integrated</span></div>
+  <div class="kpi"><b>103</b><span>API tests passing in CI (+ notifier suite)</span></div>
+  <div class="kpi"><b>≈ $95</b><span>per month, running 24/7</span></div>
+</div>
+<figure><img src="../../screenshots/28-app-login-via-cloudfront-https.png" alt="BorrowBox login page"><figcaption>Figure 1. The live application served over HTTPS through CloudFront (evidence 28).</figcaption></figure>
+
+<!-- ================================================================ PART A -->
+<h2 id="a">Part A: AWS project proposal</h2>
+
+<h3>A1. Project objectives and AWS services selection <span class="rubric">(rubric A, 1%)</span></h3>
+<h4>Problem</h4>
+<p>Students often need an item for a few days, such as camping gear for a trip, a scientific calculator for one exam, or a formal outfit. Buying is wasteful, and borrowing through chat groups is unreliable: there is no record of who has what, items get double-promised, and there is no accountability when something is returned late or damaged.</p>
+<h4>Objectives</h4>
+<ol>
+  <li><b>Functional:</b> a trusted lending platform restricted to the college's email domain. It covers listings with photos, search with date availability, a complete loan life cycle with two-sided confirmation, ratings, notifications and an admin back office.</li>
+  <li><b>Correctness:</b> no item can ever be double-booked for overlapping dates, even under concurrent approvals.</li>
+  <li><b>Cloud:</b> run the application on AWS as a highly available, secure, observable, cost-aware system, with all infrastructure as code and automated deployment.</li>
+  <li><b>Operational:</b> deploy without downtime, keep no long-lived credentials, and detect and alert on failures automatically.</li>
+</ol>
+<h4>AWS services selected and why</h4>
+<table>
+  <tr><th style="width:21%">Need</th><th style="width:21%">AWS service</th><th>Why this service</th><th style="width:22%">Alternative considered</th></tr>
+  <tr><td>Run the Node.js API and web app</td><td><b>Elastic Beanstalk</b> (EC2, ALB, Auto Scaling)</td><td>A managed load balancer, Auto Scaling, rolling deploys and health monitoring with very little operational work. The API is a single stateless service.</td><td>ECS Fargate (more setup); EKS (≈ $73/month for the control plane alone)</td></tr>
+  <tr><td>Relational data with strong constraints</td><td><b>RDS PostgreSQL 17</b>, Multi-AZ</td><td>The app relies on PostgreSQL features (exclusion constraint against double-booking, advisory locks, <code>SKIP LOCKED</code>). Multi-AZ gives automatic failover.</td><td>DynamoDB (would lose relational integrity and the exclusion constraint)</td></tr>
+  <tr><td>HTTPS, global edge, caching</td><td><b>CloudFront</b></td><td>Free TLS on <code>*.cloudfront.net</code> (required for <code>Secure</code> cookies), caches hashed static assets, and hides the load balancer.</td><td>ACM certificate on the ALB (needs a custom domain)</td></tr>
+  <tr><td>Item photos</td><td><b>S3</b> (private) + presigned URLs</td><td>Durable, cheap object storage. The bucket stays private and the browser receives 5-minute presigned links.</td><td>EBS/EFS on instances (not shared, not durable)</td></tr>
+  <tr><td>Reliable notifications</td><td><b>SQS FIFO</b> + <b>Lambda</b> + <b>SES</b></td><td>FIFO keeps one loan's events in order and deduplicates retries. Lambda scales to zero. SES sends transactional mail.</td><td>Sending mail inside the request (slow; lost if the process crashes)</td></tr>
+  <tr><td>Time-based jobs (reminders, overdue)</td><td><b>EventBridge Scheduler</b> + SQS</td><td>One managed trigger every 15 minutes. SQS hands each tick to exactly one instance.</td><td>cron on every instance (jobs would run N times)</td></tr>
+  <tr><td>Credentials</td><td><b>Secrets Manager</b>, <b>IAM roles</b></td><td>No secret in code, tfvars, Terraform state or git. Instances and Lambda use roles, so no access keys exist.</td><td>Environment variables in EB (visible in the console)</td></tr>
+  <tr><td>Private egress, private S3 path</td><td><b>NAT Gateway</b>, <b>S3 Gateway endpoint</b></td><td>Instances have no public IP. S3 traffic uses the free endpoint instead of the NAT.</td><td>Public subnets for instances (larger attack surface)</td></tr>
+  <tr><td>Observability and cost control</td><td><b>CloudWatch</b>, <b>SNS</b>, <b>AWS Budgets</b></td><td>Logs, a dashboard and 13 alarms with email alerts; a monthly budget alarm.</td><td>Third-party monitoring (extra cost and accounts)</td></tr>
+  <tr><td>Admin access without SSH</td><td><b>Systems Manager Session Manager</b></td><td>Shell access with no key pair and no open port, and every session is logged.</td><td>Bastion host + SSH keys</td></tr>
+  <tr><td>Infrastructure and delivery</td><td><b>Terraform</b> (S3 backend), <b>IAM OIDC</b>, GitHub Actions</td><td>Reproducible infrastructure. Deploys use 1-hour credentials issued to this repository's <code>main</code> branch only.</td><td>Click-ops; long-lived IAM user keys stored in GitHub</td></tr>
+</table>
+
+<h3>A2. Feasibility on the AWS platform <span class="rubric">(rubric A, 1%)</span></h3>
+<table>
+  <tr><th style="width:20%">Dimension</th><th>Assessment</th></tr>
+  <tr><td>Technical</td><td>Every component maps onto a managed AWS service, so no custom servers need patching beyond the EB platform. The application already followed twelve-factor rules: configuration from the environment, stateless processes, logs to stdout and health endpoints. That made it ready for Elastic Beanstalk. The only code needed for AWS was a set of adapters: S3 storage, an SES email sender, an SQS outbox relay, an SQS jobs consumer and a Secrets Manager loader. Each sits behind an interface that already existed.</td></tr>
+  <tr><td>Scalability</td><td>The API is stateless: sessions are JWTs, refresh tokens and rate-limit counters are in PostgreSQL, and photos are in S3. It therefore scales horizontally behind the ALB (Auto Scaling 2–4 on CPU). SQS and Lambda scale on their own. RDS can scale vertically or add a read replica.</td></tr>
+  <tr><td>Availability</td><td>Two AZs for subnets, instances, the ALB and RDS. Losing one AZ leaves the other serving traffic, which we verified in the simulator (C2).</td></tr>
+  <tr><td>Security and compliance</td><td>Student data stays in one region, encrypted at rest (RDS, S3, SQS) and in transit (TLS everywhere, <code>rds.force_ssl</code>). Access is controlled by IAM roles and security groups.</td></tr>
+  <tr><td>Cost</td><td>About $95 per month (≈ $3 per day) running 24/7, dominated by the NAT gateway, RDS Multi-AZ and the ALB. The serverless parts (SQS, Lambda, SES, Scheduler) cost cents at our volume. A budget alarm protects against surprises, and <code>terraform destroy</code> removes everything after the assessment.</td></tr>
+  <tr><td>Constraints</td><td>The SES sandbox only delivers to verified addresses (200 per day), which is enough for a demonstration. Without a custom domain we use CloudFront's default certificate. The region (eu-north-1) is the project account's working region; for real users in Bhutan, ap-south-1 (Mumbai) would give lower latency. CloudFront already caches static files at nearby edge locations.</td></tr>
+  <tr><td>Team skills</td><td>TypeScript, SQL, Terraform and GitHub Actions. All tools are free or have free tiers, and AWS documentation covers every service used.</td></tr>
+</table>
+<p><b>Conclusion:</b> the project is feasible on AWS within the course budget and timeline, with no service that needs special approval, apart from SES production access, which is not needed for the demonstration.</p>
+
+<h3>A3. Expected AWS architecture and outcomes <span class="rubric">(rubric A, 2%)</span></h3>
+<p>The planned architecture has three network tiers in two Availability Zones, behind CloudFront, with asynchronous messaging for everything that does not need to happen inside the user's request. Figure 2 shows the application's logical architecture; the AWS deployment is detailed in B1.</p>
+<figure class="wide"><img src="../architecture/borrowbox-app-architecture.png" alt="BorrowBox application architecture"><figcaption>Figure 2. Application architecture: React client, Express API (request pipeline and modules), the PostgreSQL data model, and the background workers.</figcaption></figure>
+<h4>Expected, measurable outcomes</h4>
+<table>
+  <tr><th>Outcome</th><th>Target</th><th>Achieved</th></tr>
+  <tr><td>Application reachable only over HTTPS through CloudFront</td><td>HTTP → HTTPS redirect, ALB not directly reachable</td><td>Yes: 301 redirect; a direct ALB request is blocked (evidence T11)</td></tr>
+  <tr><td>No single AZ failure takes the site down</td><td>2 instances in 2 AZs, RDS Multi-AZ</td><td>Yes: EB shows 2 instances Ok (22); RDS Multi-AZ = Yes (12)</td></tr>
+  <tr><td>Zero-downtime deploys</td><td>Rolling with an additional batch, automatic rollback</td><td>Yes: EB event timeline (T18), CI run #4 green (30–32)</td></tr>
+  <tr><td>No long-lived credentials</td><td>OIDC for CI, roles for compute, Secrets Manager for passwords</td><td>Yes (13, 19, 20)</td></tr>
+  <tr><td>Reliable event delivery</td><td>Every borrow request produces exactly one email</td><td>Yes: traced end to end by correlation id (27, T10)</td></tr>
+  <tr><td>Failures are noticed</td><td>Alarms for health, 5xx, latency, DB, DLQs, Lambda</td><td>Yes: 13 alarms, SNS email confirmed (25, 29)</td></tr>
+  <tr><td>Reproducible infrastructure</td><td>All resources in Terraform, remote state with locking</td><td>Yes: 101 resources, S3 backend with lockfile (01, T03–T09)</td></tr>
+</table>
+
+<h3>A4. AWS implementation work plan <span class="rubric">(rubric A, 1%)</span></h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:22%">Phase</th><th>Main tasks</th><th style="width:22%">Deliverable</th><th style="width:9%">Status</th></tr>
+  <tr><td>1</td><td>Application build</td><td>Domain model and loan state machine; API modules; React UI; tests; local Docker setup</td><td>Working app with automated tests</td><td>Done</td></tr>
+  <tr><td>2</td><td>Cloud design</td><td>Choose services; network plan (3 tiers × 2 AZs); security model; cost estimate</td><td>Architecture diagram, this proposal</td><td>Done</td></tr>
+  <tr><td>3</td><td>AWS adapters in code</td><td>S3 storage with presigned URLs; SES sender; SQS outbox relay; SQS jobs consumer; Secrets Manager loader</td><td>App runs on AWS or locally from the same code</td><td>Done</td></tr>
+  <tr><td>4</td><td>IaC foundation</td><td>State bucket (bootstrap); network, database and storage modules</td><td>VPC, RDS, S3</td><td>Done</td></tr>
+  <tr><td>5</td><td>Compute and edge</td><td>Elastic Beanstalk environment, IAM roles, CloudFront, origin protection</td><td>Live HTTPS site</td><td>Done</td></tr>
+  <tr><td>6</td><td>Messaging</td><td>SQS FIFO + DLQ, jobs queue + DLQ, Lambda, SES identities, EventBridge Scheduler</td><td>Emails and reminders working</td><td>Done</td></tr>
+  <tr><td>7</td><td>Monitoring</td><td>Alarms, dashboard, SNS, budget</td><td>Alerting in place</td><td>Done</td></tr>
+  <tr><td>8</td><td>CI/CD</td><td>OIDC provider and deploy role; GitHub Actions test → build → deploy → smoke test</td><td>Push-to-deploy</td><td>Done</td></tr>
+  <tr><td>9</td><td>Verification and documentation</td><td>Security checks, end-to-end trace, screenshots, diagrams, report and slides</td><td>This report</td><td>Done</td></tr>
+</table>
+<p><b>Risk management.</b> We kept every change reviewable: <code>terraform plan</code> was saved and read before each <code>apply</code>, and the outputs are archived as evidence (T01–T17). Costs were capped by a budget alarm, and the environment is destroyed after grading.</p>
+
+<!-- ================================================================ PART B -->
+<h2 id="b">Part B: AWS implementation and deployment</h2>
+
+<h3>B1. Architecture design <span class="rubric">(rubric B, 2%)</span></h3>
+<p>Figure 3 is the deployed AWS architecture, drawn and validated in the Cloud Architecture Lab simulator (see C2). The numbers 1–5 mark the path of a user request.</p>
+<figure class="wide"><img src="../architecture/aws-architecture-main.png" alt="AWS deployment architecture"><figcaption>Figure 3. AWS deployment architecture in eu-north-1: CloudFront → Internet Gateway → ALB → Elastic Beanstalk instances in two AZs → RDS Multi-AZ, plus the regional messaging, storage and monitoring services. The diagram shows one NAT gateway per AZ, the recommended production design; the deployed dev environment uses one NAT (see C5).</figcaption></figure>
+
+<h4>Network design</h4>
+<table>
+  <tr><th>Tier</th><th>AZ eu-north-1a</th><th>AZ eu-north-1b</th><th>Route to the internet</th><th>Contains</th></tr>
+  <tr><td>Public</td><td>10.20.0.0/24</td><td>10.20.1.0/24</td><td>Internet Gateway</td><td>ALB, NAT gateway</td></tr>
+  <tr><td>Private app</td><td>10.20.10.0/24</td><td>10.20.11.0/24</td><td>NAT (outbound only) + S3 endpoint</td><td>EB instances (no public IP)</td></tr>
+  <tr><td>Private DB</td><td>10.20.20.0/24</td><td>10.20.21.0/24</td><td><b>None</b></td><td>RDS primary and standby</td></tr>
+</table>
+<div class="grid2">
+  <figure><img src="../../screenshots/03-vpc-resource-map-6-subnets-2-azs.png"><figcaption>Evidence 03: six subnets, three tiers in two AZs.</figcaption></figure>
+  <figure><img src="../../screenshots/04-vpc-resource-map-route-tables-igw-nat-s3-endpoint.png"><figcaption>Evidence 04: route tables; the DB tier has no internet route.</figcaption></figure>
+</div>
+<h4>Request and event flows</h4>
+<table>
+  <tr><th style="width:18%">Flow</th><th>Path</th></tr>
+  <tr><td>Page load / API call</td><td>Browser → CloudFront (HTTPS) → ALB (only CloudFront's prefix list allowed) → nginx → Node on an EB instance → RDS (TLS, port 5432). <code>/assets/*</code> is cached at the edge; <code>/api/*</code> is never cached.</td></tr>
+  <tr><td>Photo view</td><td>The API returns an HMAC-signed link → the API verifies it and redirects to a 5-minute S3 presigned URL → the browser downloads directly from the private bucket.</td></tr>
+  <tr><td>Notification</td><td>A loan change and its <code>outbox_events</code> row commit in one DB transaction → relay → SQS FIFO (group = loan id) → Lambda → SES → email.</td></tr>
+  <tr><td>Reminders</td><td>EventBridge Scheduler (every 15 min) → jobs queue → exactly one instance runs the due-soon, overdue and expiry jobs → events → the email flow.</td></tr>
+  <tr><td>Deploy</td><td>Push to main → GitHub Actions tests → OIDC role → bundle to S3 → EB rolling deploy → smoke test (B5).</td></tr>
+</table>
+<h4>Key design decisions</h4>
+<ul>
+  <li><b>Standalone RDS, not EB-managed.</b> An EB-managed database is deleted with the environment, so we keep the data life cycle independent of deployments.</li>
+  <li><b>Lambda outside the VPC.</b> It only calls SQS and SES, which are public AWS APIs, so it needs no NAT traffic and no ENIs. It never touches the database, because the relay adds recipient emails to each message.</li>
+  <li><b>Transactional outbox instead of "send after commit".</b> The state change and its event are atomic, so there are no lost or phantom emails.</li>
+  <li><b>Defence in depth at the edge.</b> The ALB security group admits only CloudFront, and the app also requires a secret <code>X-Origin-Verify</code> header, because the prefix list is shared by all CloudFront customers.</li>
+</ul>
+
+<h3>B2. Code quality and AWS SDK usage <span class="rubric">(rubric B, 2%)</span></h3>
+<h4>Code organisation and quality practices</h4>
+<table>
+  <tr><th style="width:24%">Practice</th><th>How it is applied</th></tr>
+  <tr><td>Structure</td><td>npm-workspaces monorepo: <code>apps/api</code> (Express 5 + Prisma), <code>apps/web</code> (React 19 + Vite), <code>apps/notifier</code>, <code>packages/shared</code> (event contracts). The API is a modular monolith: auth, users, items, search, loans, reviews and admin talk to each other through service interfaces wired in <code>container.ts</code>.</td></tr>
+  <tr><td>Type safety</td><td>TypeScript <code>strict</code> + <code>noUncheckedIndexedAccess</code>; CI fails on any type error.</td></tr>
+  <tr><td>Validation</td><td>Zod on every request body, query and route parameter, and on all environment variables at startup. A bad configuration stops the process with a clear message.</td></tr>
+  <tr><td>Data integrity</td><td>Prisma-only queries (no SQL built from strings); SQL constraints for rules Prisma cannot express (exclusion constraint against overlapping loans, rating range, no self-borrowing).</td></tr>
+  <tr><td>Ports and adapters</td><td>AWS code lives in adapters behind interfaces (<code>FileStorage</code>, <code>EmailSender</code>, event publisher), so the same code runs locally (disk, Mailpit) and on AWS (S3, SES, SQS).</td></tr>
+  <tr><td>Logging</td><td>Structured JSON (pino) with a correlation id (<code>x-request-id</code>) that travels from the HTTP request into the outbox event, the SQS message and the Lambda log. Tokens, passwords and cookies are redacted.</td></tr>
+  <tr><td>Testing</td><td>Vitest + Supertest against a real PostgreSQL database: an API suite (103 tests passing in CI run #4) and a notifier suite, including an AWS adapter test file (<code>aws-adapters.test.ts</code>). They run on every push in CI.</td></tr>
+  <tr><td>Infrastructure code</td><td>Seven Terraform modules (network, database, storage, messaging, compute, monitoring, cicd) with variables, outputs and comments; one root module per environment.</td></tr>
+</table>
+<h4>AWS SDK for JavaScript v3 usage</h4>
+<table>
+  <tr><th style="width:24%">File</th><th style="width:26%">SDK client and commands</th><th>Purpose and notable detail</th></tr>
+  <tr><td><code>core/storage/s3-storage.ts</code></td><td><code>S3Client</code>: Put/Get/DeleteObject, <code>getSignedUrl</code></td><td>Upload re-encoded WebP photos; 5-minute presigned GET; keys are validated against path traversal</td></tr>
+  <tr><td><code>core/aws/outbox-sqs-relay.ts</code></td><td><code>SQSClient</code>: <code>SendMessageBatchCommand</code></td><td>Claims outbox rows with <code>FOR UPDATE SKIP LOCKED</code> (safe on many instances); <code>MessageGroupId</code> = loan id; <code>MessageDeduplicationId</code> = event id</td></tr>
+  <tr><td><code>core/aws/jobs-consumer.ts</code></td><td><code>SQSClient</code>: Receive/DeleteMessage</td><td>Long polling (20 s); runs the scheduled jobs, then deletes the tick</td></tr>
+  <tr><td><code>core/aws/secrets.ts</code></td><td><code>SecretsManagerClient</code>: <code>GetSecretValueCommand</code></td><td>Builds <code>DATABASE_URL</code> (with <code>sslmode=require</code>) and the JWT keys at startup; values are never logged</td></tr>
+  <tr><td><code>core/email/ses-email-sender.ts</code></td><td><code>SESv2Client</code>: <code>SendEmailCommand</code></td><td>Verification and password-reset emails</td></tr>
+  <tr><td><code>infra/lambda/notify/index.mjs</code></td><td><code>SESv2Client</code> + SQS event source</td><td>Renders and sends loan emails; reports partial batch failures</td></tr>
+</table>
+<p>No SDK client is given credentials in code. Each one uses the default provider chain, which on AWS resolves to the EC2 instance role (via IMDSv2) or the Lambda execution role.</p>
+<p><b>Excerpt 1: outbox relay to SQS FIFO</b> (<code>apps/api/src/core/aws/outbox-sqs-relay.ts</code>, abridged)</p>
+<pre>const rows = await this.prisma.$queryRaw`
+  UPDATE outbox_events SET status = 'PROCESSING', locked_at = now(), attempts = attempts + 1
+   WHERE id IN (SELECT id FROM outbox_events
+                 WHERE status = 'PENDING' AND available_at &lt;= now()
+                 ORDER BY occurred_at LIMIT ${BATCH}
+                 FOR UPDATE SKIP LOCKED)      -- every instance runs the relay safely
+  RETURNING id, type, aggregate_id, payload, attempts`;
+
+await this.sqs.send(new SendMessageBatchCommand({
+  QueueUrl: this.queueUrl,
+  Entries: rows.map((r, i) =&gt; ({
+    Id: String(i),
+    MessageBody: JSON.stringify({ ...r.payload, recipients }),
+    MessageGroupId: r.aggregate_id,          // one loan's events stay in order
+    MessageDeduplicationId: r.id,            // a retry after a crash is a no-op
+  })),
+}));</pre>
+<p><b>Excerpt 2: Lambda partial batch failures, keeping FIFO order</b> (<code>infra/lambda/notify/index.mjs</code>)</p>
+<pre>export async function handler(sqsEvent) {
+  const batchItemFailures = [];
+  for (const record of sqsEvent.Records ?? []) {
+    try { await handleRecord(record); }
+    catch (err) {
+      batchItemFailures.push({ itemIdentifier: record.messageId });
+      // later messages (possibly the same loan) must not overtake the failed one
+      const rest = sqsEvent.Records.slice(sqsEvent.Records.indexOf(record) + 1);
+      for (const r of rest) batchItemFailures.push({ itemIdentifier: r.messageId });
+      break;
+    }
+  }
+  return { batchItemFailures };
+}</pre>
+<p><b>Excerpt 3: presigned photo URL</b> (<code>apps/api/src/core/storage/s3-storage.ts</code>)</p>
+<pre>async presignedGetUrl(key: string): Promise&lt;string&gt; {
+  assertSafeKey(key);
+  return getSignedUrl(this.client, new GetObjectCommand({ Bucket: this.config.bucket, Key: key }), {
+    expiresIn: this.config.presignTtlSeconds,   // 300 s
+  });
+}</pre>
+
+<h3>B3. Functional requirements implementation <span class="rubric">(rubric B, 10%)</span></h3>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:22%">Requirement</th><th>Implementation</th><th style="width:17%">AWS involvement</th></tr>
+  <tr><td>F1</td><td>Sign-up restricted to the college</td><td>Only addresses at <code>ALLOWED_EMAIL_DOMAIN</code> (rub.edu.bt); email verification by one-time link; argon2id password hashing</td><td>SES sends the verification mail</td></tr>
+  <tr><td>F2</td><td>Secure sessions</td><td>15-minute access JWT kept in memory; rotating refresh token in an <code>httpOnly</code>, <code>SameSite=Strict</code> cookie with reuse detection; password reset by email</td><td>Secure cookies work because CloudFront provides HTTPS; JWT key in Secrets Manager</td></tr>
+  <tr><td>F3</td><td>User profiles and trust</td><td>Profile with ratings summary and completed-loan count; public profile page</td><td>RDS</td></tr>
+  <tr><td>F4</td><td>List items with photos</td><td>Create, edit and archive listings with category, condition, pickup location and maximum loan days. Photos are type- and size-checked, EXIF/GPS is stripped, and they are re-encoded to WebP at most 1600 px</td><td>S3 (private), presigned URLs, S3 gateway endpoint</td></tr>
+  <tr><td>F5</td><td>Browse and search</td><td>Text search, category and pickup filters, availability for chosen dates, pagination</td><td>RDS</td></tr>
+  <tr><td>F6</td><td>Request to borrow</td><td>Request with dates within the item's limit; owners cannot borrow their own items</td><td>Outbox → SQS → Lambda → SES email to the lender</td></tr>
+  <tr><td>F7</td><td>No double booking</td><td>PostgreSQL exclusion constraint on <code>(item_id, daterange)</code> for date-holding states, plus a per-item advisory lock that auto-declines overlapping requests</td><td>RDS PostgreSQL (feature unavailable in DynamoDB)</td></tr>
+  <tr><td>F8</td><td>Loan life cycle</td><td>REQUESTED → APPROVED → HANDED_OVER → RETURNED → COMPLETED, plus REJECTED, CANCELLED, OVERDUE and DISPUTED. Handover and return need confirmation from both parties. The server computes the allowed actions for each viewer, and an optimistic-lock version and a history row are written on every change</td><td>Every transition emits an event, which becomes an email</td></tr>
+  <tr><td>F9</td><td>Reminders and overdue handling</td><td>Due-soon reminders, mark overdue, repeat overdue alerts, expire stale requests, auto-complete returned loans, clean up expired tokens. All jobs are idempotent</td><td>EventBridge Scheduler → SQS jobs queue → one EB instance</td></tr>
+  <tr><td>F10</td><td>Ratings and reviews</td><td>One review per party per completed loan, rating 1–5 (SQL constraint)</td><td>RDS</td></tr>
+  <tr><td>F11</td><td>Disputes</td><td>Either party can report a problem; the dispute snapshots the prior state; an admin resolves or dismisses it with notes</td><td>Emails via SES</td></tr>
+  <tr><td>F12</td><td>Admin back office</td><td>Dashboard, user moderation (suspension takes effect at once), listing moderation, categories and pickup locations, disputes, audit log of every admin action</td><td>First admin created through SSM Session Manager (evidence 33)</td></tr>
+  <tr><td>F13</td><td>Notifications</td><td>Email for every loan event; local development also has a Telegram notifier</td><td>SQS FIFO, Lambda, SES</td></tr>
+  <tr><td>F14</td><td>Abuse protection</td><td>Rate limits stored in PostgreSQL (shared by all instances; stricter on auth); Helmet; strict CORS; input validation</td><td>Works across the Auto Scaling group</td></tr>
+</table>
+<h4>Loan state machine</h4>
+<table>
+  <tr><th style="width:18%">From</th><th style="width:18%">To</th><th>Trigger (who)</th></tr>
+  <tr><td>REQUESTED</td><td>APPROVED</td><td>Lender approves (overlapping requests are auto-declined)</td></tr>
+  <tr><td>REQUESTED</td><td>REJECTED / CANCELLED</td><td>Lender rejects / borrower cancels / scheduler expires a stale request</td></tr>
+  <tr><td>APPROVED</td><td>HANDED_OVER</td><td>Both parties confirm the handover</td></tr>
+  <tr><td>APPROVED</td><td>CANCELLED</td><td>Either party cancels before handover</td></tr>
+  <tr><td>HANDED_OVER</td><td>OVERDUE</td><td>Scheduler, after the end date passes</td></tr>
+  <tr><td>HANDED_OVER / OVERDUE</td><td>RETURNED</td><td>Both parties confirm the return</td></tr>
+  <tr><td>RETURNED</td><td>COMPLETED</td><td>Lender confirms condition, or the scheduler auto-completes</td></tr>
+  <tr><td>HANDED_OVER / OVERDUE / RETURNED</td><td>DISPUTED</td><td>Either party reports a problem (damage, not returned)</td></tr>
+  <tr><td>DISPUTED</td><td>COMPLETED</td><td>Admin resolves (lender, borrower, shared) or dismisses, with notes</td></tr>
+</table>
+<p>States that hold an item's dates (and are therefore covered by the exclusion constraint): APPROVED, HANDED_OVER, OVERDUE and DISPUTED.</p>
+<figure><img src="../../screenshots/27-lambda-log-email-sent-loanrequested-correlation-id.png"><figcaption>Evidence 27: a real borrow request ("New borrow request: Football boot") processed by the Lambda and sent by SES, logged with the API's correlation id.</figcaption></figure>
+
+<h3>B4. AWS service integration <span class="rubric">(rubric B, 4%)</span></h3>
+<p>Fourteen AWS services work together. The integrations below are the ones that carry application behaviour, each with its evidence.</p>
+<h4>1. Event pipeline: RDS outbox → SQS FIFO → Lambda → SES</h4>
+<p>The API never sends notification email inside the user's request. It writes the event row in the same transaction as the loan change. A relay on every instance claims rows with <code>SKIP LOCKED</code> and sends them to <code>borrowbox-dev-events.fifo</code>. The <code>borrowbox-dev-notify</code> Lambda consumes the queue, renders the message and calls SES. Transient failures are retried (up to 5 receives) and then moved to the dead-letter queue, which raises an alarm. Permanent failures, such as an unverified address in the SES sandbox, are logged and skipped so they cannot block the queue.</p>
+<div class="grid2">
+  <figure><img src="../../screenshots/14-sqs-queues-fifo-events-jobs-dlqs.png"><figcaption>Evidence 14: events.fifo and jobs queues, each with a DLQ.</figcaption></figure>
+  <figure><img src="../../screenshots/15-lambda-notify-overview-sqs-trigger.png"><figcaption>Evidence 15: Lambda notify with its SQS trigger.</figcaption></figure>
+  <figure><img src="../../screenshots/16-lambda-trigger-events-fifo-enabled.png"><figcaption>Evidence 16: the events.fifo trigger is enabled.</figcaption></figure>
+  <figure><img src="../../screenshots/17-ses-identities-both-verified.png"><figcaption>Evidence 17: SES identities verified (sandbox).</figcaption></figure>
+</div>
+<p><b>End-to-end trace (evidence T10):</b> one <code>POST /api/loans</code> was followed by its correlation id from the API log to the Lambda log line <code>email sent</code>, about 3 seconds later.</p>
+
+<h4>2. Scheduled jobs: EventBridge Scheduler → SQS → Elastic Beanstalk</h4>
+<p>The schedule <code>borrowbox-dev-loan-jobs</code> runs every 15 minutes (time zone Asia/Thimphu) and sends a message to the jobs queue. SQS delivers each message to exactly one instance, so jobs never run twice in parallel, and every job is idempotent, so a retry after a crash is safe.</p>
+<figure><img src="../../screenshots/18-eventbridge-scheduler-rate-15min-enabled.png"><figcaption>Evidence 18: EventBridge Scheduler, rate(15 minutes), enabled.</figcaption></figure>
+
+<h4>3. Photos: S3 + presigned URLs + gateway endpoint</h4>
+<p>Uploads go through the API (validation and re-encoding) to the private <code>items/</code> prefix. Downloads use 5-minute presigned URLs. Instance-to-S3 traffic uses the free S3 gateway endpoint rather than the NAT gateway. An unsigned request to the bucket returns 403 (T11).</p>
+<div class="grid2">
+  <figure><img src="../../screenshots/09-s3-buckets-tfstate-photos-artifacts.png"><figcaption>Evidence 09: the three buckets (state, photos, CI artifacts).</figcaption></figure>
+  <figure><img src="../../screenshots/10-s3-photos-bucket-block-all-public-access.png"><figcaption>Evidence 10: the photos bucket blocks all public access.</figcaption></figure>
+</div>
+
+<h4>4. Secrets Manager + IAM roles</h4>
+<p>Two secrets exist: <code>borrowbox-dev/db-credentials</code> and <code>borrowbox-dev/app</code> (JWT key and origin-verify token). Terraform generates the values as <i>ephemeral</i> resources and writes them with write-only arguments, so they never appear in Terraform state, tfvars or git. Instances read them at boot with their role.</p>
+<div class="grid2">
+  <figure><img src="../../screenshots/13-secrets-manager-two-secrets-names-only.png"><figcaption>Evidence 13: the two secrets (names only).</figcaption></figure>
+  <figure><img src="../../screenshots/11-rds-postgres-summary-available.png"><figcaption>Evidence 11: RDS PostgreSQL, available.</figcaption></figure>
+</div>
+
+<h4>5. Edge and compute: CloudFront → ALB → Elastic Beanstalk → RDS</h4>
+<div class="grid2">
+  <figure><img src="../../screenshots/23-cloudfront-distribution-https-default-cert.png"><figcaption>Evidence 23: CloudFront distribution (HTTPS, HTTP/3).</figcaption></figure>
+  <figure><img src="../../screenshots/24-cloudfront-behaviors-assets-cached-redirect-https.png"><figcaption>Evidence 24: <code>/assets/*</code> cached, HTTP → HTTPS redirect.</figcaption></figure>
+  <figure><img src="../../screenshots/21-eb-environment-health-ok-node22-al2023.png"><figcaption>Evidence 21: EB environment, Health Ok, Node.js 22 on AL2023.</figcaption></figure>
+  <figure><img src="../../screenshots/22-eb-enhanced-health-2-instances-ok.png"><figcaption>Evidence 22: two instances Ok, one per AZ.</figcaption></figure>
+</div>
+<figure><img src="../../screenshots/12-rds-config-multi-az-encrypted-gp3.png"><figcaption>Evidence 12: RDS configuration: Multi-AZ = Yes, storage encrypted, gp3, storage autoscaling (password masked).</figcaption></figure>
+
+<h3>B5. Deployment and configuration <span class="rubric">(rubric B, 2%)</span></h3>
+<h4>Infrastructure as code (Terraform)</h4>
+<pre>infra/
+  bootstrap/              S3 bucket for Terraform state (versioned, encrypted, TLS-only, prevent_destroy)
+  modules/
+    network/              VPC, 6 subnets, IGW, NAT, route tables, S3 endpoint, security groups, flow logs
+    database/             RDS PostgreSQL, subnet + parameter group (force_ssl), Secrets Manager credentials
+    storage/              private photos bucket
+    messaging/            SQS FIFO + DLQ, jobs queue + DLQ, SES identities, Lambda, Scheduler
+    compute/              Elastic Beanstalk app/env, IAM roles, app secret, CloudFront
+    monitoring/           SNS, 13 CloudWatch alarms, dashboard, budget
+    cicd/                 GitHub OIDC provider, deploy role, artifacts bucket
+  environments/dev/       root module; S3 backend with S3-native lock file (use_lockfile)
+  scripts/tf.sh           runs Terraform with refreshing credentials from an IAM profile (refuses root)</pre>
+<p>The first plan created <b>101 resources</b> (T03). Every change after that was reviewed as a saved plan before it was applied (T05–T17). State is stored remotely with locking, so two people cannot apply at the same time.</p>
+<figure><img src="../../screenshots/01-s3-tfstate-bucket-block-public-access.png"><figcaption>Evidence 01: the Terraform state bucket with all public access blocked.</figcaption></figure>
+
+<h4>Configuration management</h4>
+<ul>
+  <li><b>Non-secret settings</b> (queue URLs, bucket name, region, allowed email domain, secret ARNs) are set as Elastic Beanstalk environment properties by Terraform.</li>
+  <li><b>Secrets</b> are only in Secrets Manager and are loaded at startup. The app validates its whole configuration with Zod and refuses unsafe production settings (for example local disk storage or console email).</li>
+  <li><b>Database migrations</b> run in an EB <i>predeploy hook</i> (<code>prisma migrate deploy</code>, protected by an advisory lock) before the new version receives traffic.</li>
+  <li><b>CI variables</b> in GitHub are all non-secret (role ARN, bucket and environment names, app URL). There are no AWS keys in GitHub.</li>
+</ul>
+
+<h4>CI/CD pipeline (GitHub Actions + OIDC)</h4>
+<figure class="wide"><img src="../architecture/aws-developer-workflow.png" alt="Developer workflow"><figcaption>Figure 4. Developer workflow: pull requests run tests only; a push to main runs tests, builds the bundle, assumes the deploy role through OIDC, uploads to S3, performs an Elastic Beanstalk rolling deploy and smoke-tests the site. Terraform is run separately by an operator.</figcaption></figure>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:25%">Stage</th><th>What happens</th></tr>
+  <tr><td>1</td><td>test</td><td>PostgreSQL 17 service container; <code>npm ci</code> → <code>prisma generate</code> → <code>typecheck</code> → Vitest (API suite)</td></tr>
+  <tr><td>2</td><td>build</td><td><code>build-eb-bundle.sh</code> builds the API and the React app into one zip; version label = <code>&lt;sha&gt;-&lt;run&gt;-&lt;attempt&gt;</code> (unique even on re-runs)</td></tr>
+  <tr><td>3</td><td>credentials</td><td>GitHub's OIDC token is exchanged for a 1-hour session of the deploy role. The trust policy accepts only this repository's <code>main</code> branch (immutable subject with owner and repo ids).</td></tr>
+  <tr><td>4</td><td>release</td><td>Upload to the artifacts bucket → <code>create-application-version</code> → <code>update-environment</code></td></tr>
+  <tr><td>5</td><td>rolling deploy</td><td>Rolling with an additional batch: EB first launches an extra instance, deploys batch by batch and waits for <code>/health/ready</code>, so capacity never drops. A failed health check means automatic rollback. The job polls until the environment is Ready and fails if the live version is not the new one.</td></tr>
+  <tr><td>6</td><td>smoke test</td><td><code>GET /health/ready</code> through CloudFront must return 200</td></tr>
+</table>
+<div class="grid2">
+  <figure><img src="../../screenshots/19-iam-github-oidc-identity-provider.png"><figcaption>Evidence 19: GitHub OIDC identity provider.</figcaption></figure>
+  <figure><img src="../../screenshots/20-iam-deploy-role-trust-policy-repo-main-only.png"><figcaption>Evidence 20: deploy-role trust policy (repo main only).</figcaption></figure>
+  <figure><img src="../../screenshots/30-github-actions-run-success-test-deploy.png"><figcaption>Evidence 30: run #4 succeeded: test → deploy.</figcaption></figure>
+  <figure><img src="../../screenshots/31-github-actions-deploy-steps-oidc-rolling-smoke-test.png"><figcaption>Evidence 31: deploy steps, OIDC, rolling deploy, smoke test.</figcaption></figure>
+</div>
+<figure><img src="../../screenshots/32-eb-health-ok-running-ci-version.png"><figcaption>Evidence 32: Elastic Beanstalk Health Ok, running version <code>ca448a007117-4-1</code>, built and deployed by GitHub Actions.</figcaption></figure>
+
+<h3>B6. Security</h3>
+<table>
+  <tr><th style="width:22%">Layer</th><th>Control</th><th style="width:14%">Evidence</th></tr>
+  <tr><td>Edge</td><td>HTTPS only (redirect), HSTS; ALB reachable only from CloudFront's prefix list; secret origin header checked by the app</td><td>06, 23, 24, T11</td></tr>
+  <tr><td>Network</td><td>Instances in private subnets with no public IP; DB subnets with no internet route; DB SG allows 5432 only from the app SG; app SG allows only the ALB SG; default SG emptied; VPC flow logs record rejected traffic</td><td>04, 05, 07</td></tr>
+  <tr><td>Identity</td><td>Least-privilege roles: the instance role is limited to its bucket prefix, its two queues, its two secrets and <code>ses:SendEmail</code> from the sender address only. The Lambda role and the deploy role are scoped the same way. IMDSv2 is required. Terraform refuses to run as root</td><td>19, 20</td></tr>
+  <tr><td>Data</td><td>RDS encrypted with TLS enforced; S3 SSE with TLS-only bucket policies; SQS SSE; photos private with presigned access</td><td>10, 12</td></tr>
+  <tr><td>Secrets</td><td>Ephemeral generation, write-only to RDS and Secrets Manager; nothing in git, tfvars or state; app logs redact tokens</td><td>13</td></tr>
+  <tr><td>Admin access</td><td>No SSH keys or open ports; Session Manager only; the admin password was typed with <code>read -s</code> and stored only as an argon2 hash</td><td>33</td></tr>
+  <tr><td>Application</td><td>argon2id, rotating refresh tokens with reuse detection, RBAC, ownership checks, Zod validation, rate limits, Helmet, strict CORS, EXIF stripping</td><td>Code, tests</td></tr>
+</table>
+<div class="grid2">
+  <figure><img src="../../screenshots/05-sg-db-inbound-5432-only-from-app-sg.png"><figcaption>Evidence 05: DB SG, 5432 only from the app SG.</figcaption></figure>
+  <figure><img src="../../screenshots/06-sg-alb-inbound-80-only-from-cloudfront-prefix-list.png"><figcaption>Evidence 06: ALB SG, only the CloudFront prefix list.</figcaption></figure>
+  <figure><img src="../../screenshots/07-sg-app-inbound-only-from-alb-sg.png"><figcaption>Evidence 07: app SG, only from the ALB SG.</figcaption></figure>
+  <figure><img src="../../screenshots/33-ssm-session-admin-created-password-hidden.png"><figcaption>Evidence 33: admin created through SSM; password never displayed.</figcaption></figure>
+</div>
+<pre>$ curl -sI https://dtdpuf3qy8asm.cloudfront.net/health/ready         # via CloudFront
+HTTP/2 200   strict-transport-security: max-age=31536000; includeSubDomains
+$ curl -sI http://dtdpuf3qy8asm.cloudfront.net/                       # plain HTTP
+HTTP/1.1 301 Moved Permanently → https://
+$ curl -m 10 http://borrowbox-dev-589045.eu-north-1.elasticbeanstalk.com/   # bypass CloudFront
+result: HTTP 000 (connection blocked by the ALB security group)
+$ curl https://&lt;photos-bucket&gt;.s3.eu-north-1.amazonaws.com/items/x.webp   # unsigned
+result: HTTP 403 (private bucket)</pre>
+<p style="text-align:center; font-size:8.6pt; color:#5b6673">Evidence T11: security checks from outside AWS.</p>
+
+<h3>B7. Monitoring and operations</h3>
+<p>CloudWatch receives instance, Lambda and VPC flow logs (7–14 day retention). The dashboard <code>borrowbox-dev-overview</code> shows EB health, ALB requests and latency, RDS, SQS and Lambda. Thirteen alarms notify the SNS topic <code>borrowbox-dev-alerts</code> by email:</p>
+<p><code>eb-environment-degraded</code>, <code>alb-5xx</code>, <code>app-5xx</code>, <code>app-latency</code>, <code>rds-cpu-high</code>, <code>rds-storage-low</code>, <code>rds-connections-high</code>, <code>rds-memory-low</code>, <code>events-dlq-not-empty</code>, <code>jobs-dlq-not-empty</code>, <code>events-backlog-old</code>, <code>lambda-errors</code>, <code>lambda-throttles</code>. An AWS Budget alarm covers cost.</p>
+<div class="grid2">
+  <figure><img src="../../screenshots/25-cloudwatch-dashboard-alarms-all-ok.png"><figcaption>Evidence 25: dashboard and alarm status (all OK).</figcaption></figure>
+  <figure><img src="../../screenshots/26-cloudwatch-dashboard-rds-sqs-lambda-metrics.png"><figcaption>Evidence 26: SQS, Lambda and RDS metrics.</figcaption></figure>
+</div>
+<figure><img src="../../screenshots/29-sns-alerts-subscription-confirmed.png"><figcaption>Evidence 29: SNS alerts topic with a confirmed email subscription.</figcaption></figure>
+
+<!-- ================================================================ PART C -->
+<h2 id="c">Part C: Verification, cost and reflection</h2>
+
+<h3>C1. Testing and verification</h3>
+<table>
+  <tr><th style="width:26%">Level</th><th>What was verified</th><th style="width:20%">Result</th></tr>
+  <tr><td>Unit and integration (CI)</td><td>Auth, profile, items and photos, search and availability, every allowed and forbidden loan transition per role, scheduler jobs, admin, reviews, AWS adapters, and concurrent approvals of overlapping requests (double booking) against real PostgreSQL</td><td>103 API tests pass (CI run #4)</td></tr>
+  <tr><td>Infrastructure</td><td>Saved <code>terraform plan</code> reviewed before every apply</td><td>T01–T17</td></tr>
+  <tr><td>Deployment</td><td>Rolling deploy from CI; health Ok; smoke test 200</td><td>30–32, T18</td></tr>
+  <tr><td>End to end</td><td>Borrow request → outbox → SQS → Lambda → SES, traced by correlation id</td><td>27, T10</td></tr>
+  <tr><td>Security</td><td>HTTPS redirect, HSTS, ALB bypass blocked, private S3, DB not reachable</td><td>T11</td></tr>
+  <tr><td>Resilience (simulated)</td><td>AZ-A and AZ-B outages in the Cloud Architecture Lab</td><td>HTTP 200 in both cases (C2)</td></tr>
+</table>
+
+<h3>C2. Architecture validation in the Cloud Architecture Lab simulator</h3>
+<p>The architecture in Figure 3 was exported as JSON and loaded into the course's Cloud Architecture Lab. The simulator checks routes, security groups, IAM permissions (we modelled the real instance, Lambda and Scheduler roles from Terraform) and target health hop by hop.</p>
+<table>
+  <tr><th>Test</th><th>Result</th></tr>
+  <tr><td>Normal request <code>POST /api/loans</code></td><td>HTTP 200: CloudFront → IGW → ALB → EB instance → RDS</td></tr>
+  <tr><td>Availability Zone A outage</td><td>HTTP 200, served by instance B; the ALB, ASG, jobs queue and Session Manager survive through redundancy</td></tr>
+  <tr><td>Availability Zone B outage</td><td>HTTP 200, served by instance A; RDS fails over (Multi-AZ)</td></tr>
+  <tr><td>Analyze: single points of failure</td><td>None detected; rating "Resilient"</td></tr>
+  <tr><td>Analyze: configuration validity</td><td>"No configuration errors found"</td></tr>
+</table>
+<div class="note"><b>Finding from the simulator.</b> With the single NAT gateway that is actually deployed, an AZ-A outage also takes away outbound access for instances in AZ-B. Background work (SQS relay, SES, log shipping) stops, and a replacement instance could not fetch its secrets at boot. User requests keep working, because the readiness check depends only on the database. The fix is one NAT gateway per AZ (about +$34 per month). Figure 3 shows this production design; the dev environment keeps one NAT as a documented cost trade-off.</div>
+
+<h3>C3. Cost</h3>
+<table>
+  <tr><th>Item (eu-north-1, running 24/7)</th><th style="width:22%">≈ USD per month</th></tr>
+  <tr><td>NAT gateway (1) + data processing</td><td>34</td></tr>
+  <tr><td>RDS db.t4g.micro Multi-AZ, 20 GB gp3</td><td>25</td></tr>
+  <tr><td>Application Load Balancer</td><td>18</td></tr>
+  <tr><td>2 × t3.micro (Elastic Beanstalk)</td><td>16</td></tr>
+  <tr><td>CloudWatch, Secrets Manager (2), SQS, Lambda, S3, CloudFront, SES</td><td>3–5</td></tr>
+  <tr><th>Total</th><th>≈ 95 (≈ $3 per day)</th></tr>
+</table>
+<p><b>Cost decisions:</b> one NAT instead of two; Lambda outside the VPC (no NAT traffic); a free S3 gateway endpoint for photo traffic; the smallest instance classes; short log retention; and an AWS Budget alarm. Everything except the state bucket is removed with <code>terraform destroy</code>.</p>
+
+<h3>C4. Problems met and how they were solved</h3>
+<table>
+  <tr><th style="width:30%">Problem</th><th>Root cause and fix</th></tr>
+  <tr><td>CI type check failed</td><td>The notifier's Prisma client was not generated in CI. Fixed by generating clients for all workspaces (<code>npm run db:generate</code>) before the type check.</td></tr>
+  <tr><td>OIDC <code>AssumeRoleWithWebIdentity</code> denied</td><td>The repository uses GitHub's <i>immutable</i> OIDC subject format (owner and repo ids). The trust policy was updated to that exact subject (T12–T13).</td></tr>
+  <tr><td>EB deploy rolled back</td><td>EB runs deploy steps with the caller's credentials. CloudTrail showed the deploy role was missing <code>s3:DeleteObject</code>, <code>logs:CreateLogGroup</code> and read access to the AWS-owned CloudFormation template bucket. The permissions were added, still scoped (T14–T17).</td></tr>
+  <tr><td>"Version already exists" on re-run</td><td>A re-run keeps the run number, so the version label now includes the run attempt.</td></tr>
+  <tr><td>CLI waiter timed out</td><td><code>aws elasticbeanstalk wait</code> stops after about 6.5 minutes, but a rolling deploy takes 7–12 minutes. Replaced with a 30-minute polling loop plus a version check (fails on rollback).</td></tr>
+  <tr><td>Simulator: AZ outage failed both targets</td><td>The single NAT is a shared dependency (C2); this was modelled and documented as the production recommendation.</td></tr>
+</table>
+
+<h3>C5. Limitations and future work</h3>
+<ul>
+  <li><b>One NAT gateway</b> (cost); production should use one per AZ, or interface endpoints for SQS, Secrets Manager and Logs.</li>
+  <li><b>SES sandbox</b>: production needs SES production access and a verified domain with DKIM.</li>
+  <li><b>Default CloudFront certificate</b>: a custom domain needs ACM (us-east-1) and Route 53.</li>
+  <li><b>No AWS WAF</b> yet; we would attach the managed rule groups to CloudFront.</li>
+  <li><b>RDS</b>: raise backup retention to 7+ days and turn on deletion protection; consider secret rotation.</li>
+  <li><b>Telegram notifier</b> runs locally but is not deployed on AWS; email covers every notification.</li>
+  <li><b>Separate environments</b>: a production environment, ideally in its own AWS account, from the same Terraform modules.</li>
+</ul>
+
+<h3>C6. Conclusion</h3>
+<p>BorrowBox meets its functional goals: a trusted, college-only lending platform with a complete loan life cycle, guaranteed no double booking, ratings, disputes and an admin back office. It also meets its cloud goals. The system runs on AWS across two Availability Zones, is reachable only through CloudFront over HTTPS, keeps all data private and encrypted, holds no long-lived credentials, and delivers notifications reliably through an event-driven pipeline. All 101 resources are described in Terraform, every push to <code>main</code> is tested and deployed without downtime, and failures raise alarms by email. The design was checked with live evidence and with a simulator, which also pointed to the one improvement we would make first in production: a NAT gateway per Availability Zone.</p>
+
+<!-- ================================================================ APPENDIX -->
+<h2 id="app">Appendix: evidence index</h2>
+<p>All screenshots are in <code>screenshots/</code> and the terminal outputs are in <code>screenshots/terminal/</code> in the repository.</p>
+<table>
+  <tr><th style="width:6%">#</th><th>Screenshot</th><th style="width:22%">Shown in</th></tr>
+  <tr><td>01</td><td>Terraform state bucket, public access blocked</td><td>B5</td></tr>
+  <tr><td>02</td><td>VPC details, CIDR 10.20.0.0/16</td><td>Appendix</td></tr>
+  <tr><td>03</td><td>Resource map: 6 subnets in 2 AZs</td><td>B1</td></tr>
+  <tr><td>04</td><td>Route tables: IGW, NAT, S3 endpoint; DB tier isolated</td><td>B1</td></tr>
+  <tr><td>05–07</td><td>Security groups (DB, ALB, app)</td><td>B6</td></tr>
+  <tr><td>08</td><td>NAT gateway</td><td>Appendix</td></tr>
+  <tr><td>09–10</td><td>S3 buckets; photos bucket private</td><td>B4</td></tr>
+  <tr><td>11–12</td><td>RDS summary; Multi-AZ, encrypted</td><td>B4</td></tr>
+  <tr><td>13</td><td>Secrets Manager (names only)</td><td>B4</td></tr>
+  <tr><td>14–17</td><td>SQS queues, Lambda trigger, SES identities</td><td>B4</td></tr>
+  <tr><td>18</td><td>EventBridge Scheduler</td><td>B4</td></tr>
+  <tr><td>19–20</td><td>OIDC provider, deploy-role trust policy</td><td>B5</td></tr>
+  <tr><td>21–22</td><td>Elastic Beanstalk health and instances</td><td>B4</td></tr>
+  <tr><td>23–24</td><td>CloudFront distribution and behaviors</td><td>B4</td></tr>
+  <tr><td>25–26</td><td>CloudWatch dashboard and alarms</td><td>B7</td></tr>
+  <tr><td>27</td><td>Lambda log: email sent with correlation id</td><td>B3</td></tr>
+  <tr><td>28</td><td>Live application via CloudFront</td><td>1</td></tr>
+  <tr><td>29</td><td>SNS subscription confirmed</td><td>B7</td></tr>
+  <tr><td>30–32</td><td>GitHub Actions run, deploy steps, EB running the CI version</td><td>B5</td></tr>
+  <tr><td>33</td><td>Admin created through SSM Session Manager</td><td>B6</td></tr>
+</table>
+<table>
+  <tr><th style="width:12%">Terminal</th><th>Content</th></tr>
+  <tr><td>T01–T02</td><td>State bucket bootstrap plan and apply</td></tr>
+  <tr><td>T03</td><td>First full plan: 101 resources; secrets only as "(write-only attribute)"</td></tr>
+  <tr><td>T04–T09</td><td>Applies and fixes; final <code>Apply complete! Resources: 16 added</code></td></tr>
+  <tr><td>T07</td><td>Terraform outputs (URLs and names; secret ARNs omitted)</td></tr>
+  <tr><td>T10</td><td>End-to-end borrow request traced by correlation id</td></tr>
+  <tr><td>T11</td><td>Security checks</td></tr>
+  <tr><td>T12–T17</td><td>CI/CD fixes: OIDC subject, deploy-role permissions</td></tr>
+  <tr><td>T18</td><td>Elastic Beanstalk rolling-deploy event timeline from GitHub Actions</td></tr>
+</table>
+<div class="grid2">
+  <figure><img src="../../screenshots/02-vpc-details-cidr-10.20.0.0-16.png"><figcaption>Evidence 02: custom VPC 10.20.0.0/16.</figcaption></figure>
+  <figure><img src="../../screenshots/08-vpc-single-nat-gateway.png"><figcaption>Evidence 08: the single NAT gateway (cost decision).</figcaption></figure>
+</div>
+
+</body>
+</html>

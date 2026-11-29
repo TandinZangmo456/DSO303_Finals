@@ -1,0 +1,30 @@
+# EB events for the GitHub Actions deployment (run 46209843347, version ca448a007117-4-1), oldest first
+2026-11-29T01:11:48.756000+00:00	INFO	Environment update is starting.
+2026-11-29T01:12:10.231000+00:00	INFO	Environment health has transitioned from Ok to Info. Application update in progress (running for 9 seconds).
+2026-11-29T01:12:18.926000+00:00	INFO	Rolling with Additional Batch deployment policy enabled. Launching  a new batch of 1 additional instance(s).
+2026-11-29T01:13:04.918000+00:00	INFO	Batch 1: 1 EC2 instance(s) [i-027b9798af058de1f] launched. Deploying application version 'ca448a007117-4-1'.
+2026-11-29T01:13:10.148000+00:00	INFO	Added instance [i-027b9798af058de1f] to your environment.
+2026-11-29T01:13:11.130000+00:00	WARN	Instance deployment: The deployment used the default Node.js version for your platform version instead of the Node.js version included in your 'package.json'.
+2026-11-29T01:13:22.331000+00:00	INFO	Instance deployment completed successfully.
+2026-11-29T01:15:27.632000+00:00	INFO	Batch 1: Completed application deployment.
+2026-11-29T01:15:27.683000+00:00	INFO	Command execution completed on 1 of 3 instances in environment.
+2026-11-29T01:15:30.899000+00:00	INFO	Deploying new version to instance(s).
+2026-11-29T01:15:31.999000+00:00	INFO	Batch 2: Starting application deployment on instance(s) [i-062b6bc5ac8d07f9d].
+2026-11-29T01:15:54.240000+00:00	INFO	Batch 2: Starting application deployment command execution.
+2026-11-29T01:15:59.833000+00:00	WARN	Instance deployment: The deployment used the default Node.js version for your platform version instead of the Node.js version included in your 'package.json'.
+2026-11-29T01:16:15.524000+00:00	INFO	Instance deployment completed successfully.
+2026-11-29T01:16:16.139000+00:00	INFO	Batch 2: Completed application deployment command execution.
+2026-11-29T01:16:16.179000+00:00	INFO	Command execution completed on 2 of 3 instances in environment.
+2026-11-29T01:16:16.712000+00:00	INFO	Batch 2: Registering instance(s) with the load balancer and waiting for them to be healthy. 
+2026-11-29T01:18:31.131000+00:00	INFO	Batch 2: Completed application deployment.
+2026-11-29T01:19:20.029000+00:00	INFO	Terminating excess instance(s): [i-0dc23c474e86f67fb].
+2026-11-29T01:19:22.498000+00:00	INFO	Excess instance(s) terminated.
+2026-11-29T01:19:24.948000+00:00	INFO	New application version was deployed to running EC2 instances.
+2026-11-29T01:19:24.991000+00:00	INFO	Environment update completed successfully.
+2026-11-29T01:20:09.963000+00:00	WARN	Environment health has transitioned from Info to Warning. Application update completed 4 seconds ago and took 7 minutes. 1 out of 3 instances are impacted. See instance health for details.
+2026-11-29T01:21:09.876000+00:00	WARN	Environment health has transitioned from Warning to Degraded. 2 instances online is below Auto Scaling group minimum size 3.
+2026-11-29T01:21:09.876000+00:00	INFO	Removed instance [i-0dc23c474e86f67fb] from your environment.
+
+# Instances after the deploy
+i-027b9798af058de1f	Ok	eu-north-1b	ca448a007117-4-1
+i-062b6bc5ac8d07f9d	Ok	eu-north-1a	ca448a007117-4-1
