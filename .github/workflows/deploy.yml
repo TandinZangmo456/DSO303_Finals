@@ -126,7 +126,18 @@ jobs:
           aws elasticbeanstalk update-environment \
             --environment-name "${{ vars.EB_ENVIRONMENT_NAME }}" \
             --version-label "$VERSION" --no-cli-pager >/dev/null
-          aws elasticbeanstalk wait environment-updated --environment-names "${{ vars.EB_ENVIRONMENT_NAME }}"
+          # Poll instead of `aws elasticbeanstalk wait environment-updated`: that waiter
+          # gives up after ~6.5 min, and a rolling deploy with an additional batch
+          # (launch instance, deploy 3 batches, health checks) takes ~10-12 min.
+          for i in $(seq 90); do # 90 x 20 s = 30 min (job timeout is 40)
+            STATUS=$(aws elasticbeanstalk describe-environments \
+              --environment-names "${{ vars.EB_ENVIRONMENT_NAME }}" \
+              --query 'Environments[0].Status' --output text)
+            echo "$(date -u +%H:%M:%S) environment status: $STATUS"
+            [ "$STATUS" = "Ready" ] && break
+            sleep 20
+          done
+          [ "$STATUS" = "Ready" ] || { echo "::error::Environment still $STATUS after 30 min"; exit 1; }
           read -r DEPLOYED HEALTH < <(aws elasticbeanstalk describe-environments \
             --environment-names "${{ vars.EB_ENVIRONMENT_NAME }}" \
             --query 'Environments[0].[VersionLabel,Health]' --output text)
